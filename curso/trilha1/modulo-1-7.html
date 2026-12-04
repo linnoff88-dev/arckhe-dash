@@ -1,12 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 1.7 - Responsividade | Dashboard Mastery</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Módulo 1.7 - Responsividade | Dashboard Mastery</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -16,225 +39,9 @@
           }
         }
       }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    :not(.dark) body { background-color: #f8fafc; }
-    :not(.dark) .dark\:bg-dark-900 { background-color: #f8fafc; }
-    :not(.dark) .dark\:bg-dark-800 { background-color: #ffffff; }
-    :not(.dark) .dark\:bg-dark-700 { background-color: #f1f5f9; }
-    :not(.dark) .dark\:border-dark-600 { border-color: #e2e8f0; }
-    :not(.dark) .dark\:text-neutral-100 { color: #1e293b; }
-    :not(.dark) .dark\:text-neutral-300 { color: #475569; }
-    :not(.dark) .dark\:text-neutral-400 { color: #64748b; }
-  </style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-  <!-- Navigation -->
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-14">
-        <div class="flex items-center space-x-4">
-          <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300">
-            <span class="text-2xl">📊</span>
-            <span class="font-bold text-lg hidden sm:inline">Dashboard Mastery</span>
-          </a>
-          <span class="text-neutral-600">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
-        </div>
-        <div class="flex items-center space-x-1 sm:space-x-2">
-          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10">
-            <span class="sm:hidden">T1</span>
-            <span class="hidden sm:inline">Fundamentos</span>
-          </a>
-          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10">
-            <span class="sm:hidden">T2</span>
-            <span class="hidden sm:inline">Técnicas</span>
-          </a>
-          <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10">
-            <span class="sm:hidden">T3</span>
-            <span class="hidden sm:inline">Avançado</span>
-          </a>
-          <button id="theme-toggle" class="p-2 rounded-lg hover:bg-dark-700 transition-colors ml-2">
-            <span class="dark:hidden text-lg">🌙</span>
-            <span class="hidden dark:inline text-lg">☀️</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Breadcrumb -->
-  <div class="bg-dark-800/50 border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-      <nav class="flex items-center space-x-2 text-sm">
-        <a href="../../index.html" class="text-neutral-400 hover:text-neutral-200">Início</a>
-        <span class="text-neutral-600">/</span>
-        <a href="index.html" class="text-neutral-400 hover:text-neutral-200">Trilha 1</a>
-        <span class="text-neutral-600">/</span>
-        <span class="text-emerald-400">Módulo 1.7</span>
-      </nav>
-    </div>
-  </div>
-
-  <!-- Header -->
-  <header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">
-        MÓDULO 1.7
-      </span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">📱 Responsividade</h1>
-      <p class="text-lg text-neutral-400 max-w-3xl">
-        Domine as técnicas de design responsivo para criar dashboards que funcionam
-        perfeitamente em qualquer dispositivo. Aprenda mobile-first, breakpoints,
-        container queries e estratégias de adaptaçêo de layout.
-      </p>
-
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl">
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600 text-center">
-          <div class="text-xl font-bold text-emerald-400">6</div>
-          <div class="text-xs text-neutral-400">Tópicos</div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600 text-center">
-          <div class="text-xl font-bold text-emerald-400">50min</div>
-          <div class="text-xs text-neutral-400">Duraçêo</div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600 text-center">
-          <div class="text-xl font-bold text-emerald-400">Básico</div>
-          <div class="text-xs text-neutral-400">Nível</div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600 text-center">
-          <div class="text-xl font-bold text-emerald-400">Prático</div>
-          <div class="text-xs text-neutral-400">Tipo</div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <!-- Tópico 1 -->
-    <section id="topico-1" class="mb-16">
-      <div class="flex items-center space-x-3 mb-6">
-        <span class="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">1</span>
-        <h2 class="text-2xl font-bold">📐 Fundamentos do Design Responsivo</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        <strong class="text-emerald-400">Design responsivo</strong> é a abordagem que permite
-        que interfaces se adaptem a diferentes tamanhos de tela e dispositivos. Em dashboards,
-        isso é crucial pois usuários acessam de desktops, tablets e smartphones.
-      </p>
-
-      <!-- Conceitos Base -->
-      <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4">🏗️ Pilares do Design Responsivo</h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="bg-dark-800/50 p-5 rounded-lg border border-dark-600 text-center">
-            <div class="text-4xl mb-3">🔄</div>
-            <h4 class="font-semibold text-neutral-200 mb-2">Grids Fluidos</h4>
-            <p class="text-sm text-neutral-400">Layouts baseados em porcentagens ao invés de pixels fixos</p>
-          </div>
-          <div class="bg-dark-800/50 p-5 rounded-lg border border-dark-600 text-center">
-            <div class="text-4xl mb-3">🖼️</div>
-            <h4 class="font-semibold text-neutral-200 mb-2">Imagens Flexíveis</h4>
-            <p class="text-sm text-neutral-400">Mídias que escalam proporcionalmente ao container</p>
-          </div>
-          <div class="bg-dark-800/50 p-5 rounded-lg border border-dark-600 text-center">
-            <div class="text-4xl mb-3">📏</div>
-            <h4 class="font-semibold text-neutral-200 mb-2">Media Queries</h4>
-            <p class="text-sm text-neutral-400">Regras CSS que aplicam estilos baseado no viewport</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Viewport -->
-      <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4">📱 A Meta Tag Viewport</h3>
-        <div class="bg-dark-800 rounded-lg p-4 font-mono text-sm mb-4 overflow-x-auto">
-          <pre class="text-neutral-300">
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}:not(.dark) body{background-color:#f8fafc}:not(.dark) .dark\:bg-dark-900{background-color:#f8fafc}:not(.dark) .dark\:bg-dark-800{background-color:#fff}:not(.dark) .dark\:bg-dark-700{background-color:#f1f5f9}:not(.dark) .dark\:border-dark-600{border-color:#e2e8f0}:not(.dark) .dark\:text-neutral-100{color:#1e293b}:not(.dark) .dark\:text-neutral-300{color:#475569}:not(.dark) .dark\:text-neutral-400{color:#64748b}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"> <span class="text-2xl">📊</span> <span class="font-bold text-lg hidden sm:inline">Dashboard Mastery</span> </a> <span class="text-neutral-600">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10"> <span class="sm:hidden">T1</span> <span class="hidden sm:inline">Fundamentos</span> </a> <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10"> <span class="sm:hidden">T2</span> <span class="hidden sm:inline">Técnicas</span> </a> <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10"> <span class="sm:hidden">T3</span> <span class="hidden sm:inline">Avançado</span> </a> <button id="theme-toggle" class="p-2 rounded-lg hover:bg-dark-700 transition-colors ml-2"> <span class="dark:hidden text-lg">🌙</span> <span class="hidden dark:inline text-lg">☀️</span> </button> </div> </div> </div> </nav> <div class="bg-dark-800/50 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3"> <nav class="flex items-center space-x-2 text-sm"> <a href="../../index.html" class="text-neutral-400 hover:text-neutral-200">Início</a> <span class="text-neutral-600">/</span> <a href="index.html" class="text-neutral-400 hover:text-neutral-200">Trilha 1</a> <span class="text-neutral-600">/</span> <span class="text-emerald-400">Módulo 1.7</span> </nav> </div> </div> <header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4"> MÓDULO 1.7 </span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">📱 Responsividade</h1> <p class="text-lg text-neutral-400 max-w-3xl"> Domine as técnicas de design responsivo para criar dashboards que funcionam perfeitamente em qualquer dispositivo. Aprenda mobile-first, breakpoints, container queries e estratégias de adaptação de layout. </p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600 text-center"> <div class="text-xl font-bold text-emerald-400">6</div> <div class="text-xs text-neutral-400">Tópicos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600 text-center"> <div class="text-xl font-bold text-emerald-400">50min</div> <div class="text-xs text-neutral-400">Duração</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600 text-center"> <div class="text-xl font-bold text-emerald-400">Básico</div> <div class="text-xs text-neutral-400">Nível</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600 text-center"> <div class="text-xl font-bold text-emerald-400">Prático</div> <div class="text-xs text-neutral-400">Tipo</div> </div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section id="topico-1" class="mb-16"> <div class="flex items-center space-x-3 mb-6"> <span class="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">1</span> <h2 class="text-2xl font-bold">📐 Fundamentos do Design Responsivo</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> <strong class="text-emerald-400">Design responsivo</strong> é a abordagem que permite que interfaces se adaptem a diferentes tamanhos de tela e dispositivos. Em dashboards, isso é crucial pois usuários acessam de desktops, tablets e smartphones. </p> <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">🏗️ Pilares do Design Responsivo</h3> <div class="grid grid-cols-1 md:grid-cols-3 gap-6"> <div class="bg-dark-800/50 p-5 rounded-lg border border-dark-600 text-center"> <div class="text-4xl mb-3">🔄</div> <h4 class="font-semibold text-neutral-200 mb-2">Grids Fluidos</h4> <p class="text-sm text-neutral-400">Layouts baseados em porcentagens ao invés de pixels fixos</p> </div> <div class="bg-dark-800/50 p-5 rounded-lg border border-dark-600 text-center"> <div class="text-4xl mb-3">🖼️</div> <h4 class="font-semibold text-neutral-200 mb-2">Imagens Flexíveis</h4> <p class="text-sm text-neutral-400">Mídias que escalam proporcionalmente ao container</p> </div> <div class="bg-dark-800/50 p-5 rounded-lg border border-dark-600 text-center"> <div class="text-4xl mb-3">📏</div> <h4 class="font-semibold text-neutral-200 mb-2">Media Queries</h4> <p class="text-sm text-neutral-400">Regras CSS que aplicam estilos baseado no viewport</p> </div> </div> </div> <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">📱 A Meta Tag Viewport</h3> <div class="bg-dark-800 rounded-lg p-4 font-mono text-sm mb-4 overflow-x-auto"> <pre class="text-neutral-300">
 <span class="text-purple-400">&lt;!-- OBRIGATÓRIO para responsividade --&gt;</span>
-&lt;meta name="<span class="text-emerald-400">viewport</span>" content="<span class="text-yellow-400">width=device-width, initial-scale=1.0</span>"&gt;</pre>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-dark-800/50 p-4 rounded-lg">
-            <code class="text-emerald-400 text-sm">width=device-width</code>
-            <p class="text-sm text-neutral-400 mt-1">Largura igual à do dispositivo</p>
-          </div>
-          <div class="bg-dark-800/50 p-4 rounded-lg">
-            <code class="text-emerald-400 text-sm">initial-scale=1.0</code>
-            <p class="text-sm text-neutral-400 mt-1">Zoom inicial de 100%</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Unidades -->
-      <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4">📊 Unidades Responsivas</h3>
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm">
-            <thead>
-              <tr class="border-b border-dark-600">
-                <th class="text-left py-3 px-4 text-neutral-400">Unidade</th>
-                <th class="text-left py-3 px-4 text-neutral-400">Descriçêo</th>
-                <th class="text-left py-3 px-4 text-neutral-400">Uso Ideal</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-dark-600">
-              <tr>
-                <td class="py-3 px-4 font-mono text-emerald-400">%</td>
-                <td class="py-3 px-4 text-neutral-300">Relativo ao elemento pai</td>
-                <td class="py-3 px-4 text-neutral-400">Larguras de containers</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-mono text-emerald-400">vw / vh</td>
-                <td class="py-3 px-4 text-neutral-300">% do viewport (largura/altura)</td>
-                <td class="py-3 px-4 text-neutral-400">Seções full-screen</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-mono text-emerald-400">rem</td>
-                <td class="py-3 px-4 text-neutral-300">Relativo ao font-size do root</td>
-                <td class="py-3 px-4 text-neutral-400">Tipografia, espaçamentos</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-mono text-emerald-400">em</td>
-                <td class="py-3 px-4 text-neutral-300">Relativo ao font-size do pai</td>
-                <td class="py-3 px-4 text-neutral-400">Componentes escaláveis</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-mono text-emerald-400">clamp()</td>
-                <td class="py-3 px-4 text-neutral-300">Valor fluido com min/max</td>
-                <td class="py-3 px-4 text-neutral-400">Tipografia responsiva</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tópico 2 -->
-    <section id="topico-2" class="mb-16">
-      <div class="flex items-center space-x-3 mb-6">
-        <span class="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">2</span>
-        <h2 class="text-2xl font-bold">📱 Mobile-First vs Desktop-First</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        <strong class="text-emerald-400">Mobile-first</strong> é a estratégia de começar
-        o design pela menor tela e progressivamente adicionar complexidade. É a abordagem
-        recomendada por melhor performance e experiência em dispositivos móveis.
-      </p>
-
-      <!-- Comparaçêo -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-emerald-900/20 rounded-xl p-6 border border-emerald-500/30">
-          <h3 class="text-lg font-semibold text-emerald-400 mb-4">📱 Mobile-First (Recomendado)</h3>
-          <div class="bg-dark-800 rounded-lg p-4 font-mono text-sm mb-4 overflow-x-auto">
-            <pre class="text-neutral-300">
+&lt;meta name="<span class="text-emerald-400">viewport</span>" content="<span class="text-yellow-400">width=device-width, initial-scale=1.0</span>"&gt;</pre> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div class="bg-dark-800/50 p-4 rounded-lg"> <code class="text-emerald-400 text-sm">width=device-width</code> <p class="text-sm text-neutral-400 mt-1">Largura igual à do dispositivo</p> </div> <div class="bg-dark-800/50 p-4 rounded-lg"> <code class="text-emerald-400 text-sm">initial-scale=1.0</code> <p class="text-sm text-neutral-400 mt-1">Zoom inicial de 100%</p> </div> </div> </div> <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">📊 Unidades Responsivas</h3> <div class="overflow-x-auto"> <table class="w-full text-sm"> <thead> <tr class="border-b border-dark-600"> <th class="text-left py-3 px-4 text-neutral-400">Unidade</th> <th class="text-left py-3 px-4 text-neutral-400">Descrição</th> <th class="text-left py-3 px-4 text-neutral-400">Uso Ideal</th> </tr> </thead> <tbody class="divide-y divide-dark-600"> <tr> <td class="py-3 px-4 font-mono text-emerald-400">%</td> <td class="py-3 px-4 text-neutral-300">Relativo ao elemento pai</td> <td class="py-3 px-4 text-neutral-400">Larguras de containers</td> </tr> <tr> <td class="py-3 px-4 font-mono text-emerald-400">vw / vh</td> <td class="py-3 px-4 text-neutral-300">% do viewport (largura/altura)</td> <td class="py-3 px-4 text-neutral-400">Seções full-screen</td> </tr> <tr> <td class="py-3 px-4 font-mono text-emerald-400">rem</td> <td class="py-3 px-4 text-neutral-300">Relativo ao font-size do root</td> <td class="py-3 px-4 text-neutral-400">Tipografia, espaçamentos</td> </tr> <tr> <td class="py-3 px-4 font-mono text-emerald-400">em</td> <td class="py-3 px-4 text-neutral-300">Relativo ao font-size do pai</td> <td class="py-3 px-4 text-neutral-400">Componentes escaláveis</td> </tr> <tr> <td class="py-3 px-4 font-mono text-emerald-400">clamp()</td> <td class="py-3 px-4 text-neutral-300">Valor fluido com min/max</td> <td class="py-3 px-4 text-neutral-400">Tipografia responsiva</td> </tr> </tbody> </table> </div> </div> </section> <section id="topico-2" class="mb-16"> <div class="flex items-center space-x-3 mb-6"> <span class="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">2</span> <h2 class="text-2xl font-bold">📱 Mobile-First vs Desktop-First</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> <strong class="text-emerald-400">Mobile-first</strong> é a estratégia de começar o design pela menor tela e progressivamente adicionar complexidade. É a abordagem recomendada por melhor performance e experiência em dispositivos móveis. </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl p-6 border border-emerald-500/30"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">📱 Mobile-First (Recomendado)</h3> <div class="bg-dark-800 rounded-lg p-4 font-mono text-sm mb-4 overflow-x-auto"> <pre class="text-neutral-300">
 <span class="text-purple-400">/* Base: Mobile */</span>
 .card {
   width: <span class="text-yellow-400">100%</span>;
@@ -254,28 +61,7 @@
     width: <span class="text-yellow-400">33.33%</span>;
     padding: <span class="text-yellow-400">2rem</span>;
   }
-}</pre>
-          </div>
-          <ul class="space-y-2 text-sm text-neutral-300">
-            <li class="flex items-center space-x-2">
-              <span class="text-emerald-400">✓</span>
-              <span>Melhor performance mobile</span>
-            </li>
-            <li class="flex items-center space-x-2">
-              <span class="text-emerald-400">✓</span>
-              <span>CSS mais limpo e eficiente</span>
-            </li>
-            <li class="flex items-center space-x-2">
-              <span class="text-emerald-400">✓</span>
-              <span>Foco no conteúdo essencial</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="bg-red-900/20 rounded-xl p-6 border border-red-500/30">
-          <h3 class="text-lg font-semibold text-red-400 mb-4">🖥️ Desktop-First (Legado)</h3>
-          <div class="bg-dark-800 rounded-lg p-4 font-mono text-sm mb-4 overflow-x-auto">
-            <pre class="text-neutral-300">
+}</pre> </div> <ul class="space-y-2 text-sm text-neutral-300"> <li class="flex items-center space-x-2"> <span class="text-emerald-400">✓</span> <span>Melhor performance mobile</span> </li> <li class="flex items-center space-x-2"> <span class="text-emerald-400">✓</span> <span>CSS mais limpo e eficiente</span> </li> <li class="flex items-center space-x-2"> <span class="text-emerald-400">✓</span> <span>Foco no conteúdo essencial</span> </li> </ul> </div> <div class="bg-red-900/20 rounded-xl p-6 border border-red-500/30"> <h3 class="text-lg font-semibold text-red-400 mb-4">🖥️ Desktop-First (Legado)</h3> <div class="bg-dark-800 rounded-lg p-4 font-mono text-sm mb-4 overflow-x-auto"> <pre class="text-neutral-300">
 <span class="text-purple-400">/* Base: Desktop */</span>
 .card {
   width: <span class="text-yellow-400">33.33%</span>;
@@ -295,38 +81,11 @@
     width: <span class="text-yellow-400">100%</span>;
     padding: <span class="text-yellow-400">1rem</span>;
   }
-}</pre>
-          </div>
-          <ul class="space-y-2 text-sm text-neutral-300">
-            <li class="flex items-center space-x-2">
-              <span class="text-red-400">✗</span>
-              <span>CSS desnecessário em mobile</span>
-            </li>
-            <li class="flex items-center space-x-2">
-              <span class="text-red-400">✗</span>
-              <span>Mais overrides necessários</span>
-            </li>
-            <li class="flex items-center space-x-2">
-              <span class="text-red-400">✗</span>
-              <span>Performance comprometida</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Tailwind Mobile-First -->
-      <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4">🎨 Mobile-First com Tailwind CSS</h3>
-        <p class="text-neutral-400 text-sm mb-4">
-          Tailwind é mobile-first por padrêo. Classes sem prefixo aplicam a mobile,
-          prefixos (sm:, md:, lg:) aplicam em telas maiores.
-        </p>
-        <div class="bg-dark-800 rounded-lg p-4 font-mono text-sm overflow-x-auto">
-          <pre class="text-neutral-300">
+}</pre> </div> <ul class="space-y-2 text-sm text-neutral-300"> <li class="flex items-center space-x-2"> <span class="text-red-400">✗</span> <span>CSS desnecessário em mobile</span> </li> <li class="flex items-center space-x-2"> <span class="text-red-400">✗</span> <span>Mais overrides necessários</span> </li> <li class="flex items-center space-x-2"> <span class="text-red-400">✗</span> <span>Performance comprometida</span> </li> </ul> </div> </div> <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">🎨 Mobile-First com Tailwind CSS</h3> <p class="text-neutral-400 text-sm mb-4"> Tailwind é mobile-first por padrão. Classes sem prefixo aplicam a mobile, prefixos (sm:, md:, lg:) aplicam em telas maiores. </p> <div class="bg-dark-800 rounded-lg p-4 font-mono text-sm overflow-x-auto"> <pre class="text-neutral-300">
 <span class="text-purple-400">&lt;!-- Mobile: 1 coluna, Tablet: 2 colunas, Desktop: 3 colunas --&gt;</span>
 &lt;div class="
   <span class="text-emerald-400">grid</span>
-  <span class="text-emerald-400">grid-cols-1</span>      <span class="text-purple-400">{/* Mobile: padrêo */}</span>
+  <span class="text-emerald-400">grid-cols-1</span>      <span class="text-purple-400">{/* Mobile: padrão */}</span>
   <span class="text-blue-400">md:grid-cols-2</span>   <span class="text-purple-400">{/* 768px+ */}</span>
   <span class="text-purple-400">lg:grid-cols-3</span>   <span class="text-purple-400">{/* 1024px+ */}</span>
   <span class="text-emerald-400">gap-4</span>
@@ -338,90 +97,7 @@
   "&gt;
     Card
   &lt;/div&gt;
-&lt;/div&gt;</pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tópico 3 -->
-    <section id="topico-3" class="mb-16">
-      <div class="flex items-center space-x-3 mb-6">
-        <span class="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">3</span>
-        <h2 class="text-2xl font-bold">📏 Breakpoints e Media Queries</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        <strong class="text-emerald-400">Breakpoints</strong> sêo pontos de largura onde o
-        layout muda significativamente. Escolher breakpoints adequados é crucial para uma
-        experiência consistente em diferentes dispositivos.
-      </p>
-
-      <!-- Breakpoints do Tailwind -->
-      <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4">📊 Breakpoints Padrêo do Tailwind</h3>
-        <div class="space-y-4">
-          <div class="flex items-center">
-            <div class="w-12 h-8 bg-dark-800 rounded flex items-center justify-center border border-dark-600 mr-4">
-              <span class="text-xs font-mono text-neutral-400">xs</span>
-            </div>
-            <div class="flex-1 h-3 bg-dark-800 rounded-full overflow-hidden">
-              <div class="h-full bg-neutral-600 rounded-full" style="width: 10%"></div>
-            </div>
-            <span class="ml-4 text-sm text-neutral-400 w-24">0 - 639px</span>
-          </div>
-          <div class="flex items-center">
-            <div class="w-12 h-8 bg-emerald-500/20 rounded flex items-center justify-center border border-emerald-500/30 mr-4">
-              <span class="text-xs font-mono text-emerald-400">sm</span>
-            </div>
-            <div class="flex-1 h-3 bg-dark-800 rounded-full overflow-hidden">
-              <div class="h-full bg-emerald-500/50 rounded-full" style="width: 25%"></div>
-            </div>
-            <span class="ml-4 text-sm text-neutral-400 w-24">640px+</span>
-          </div>
-          <div class="flex items-center">
-            <div class="w-12 h-8 bg-blue-500/20 rounded flex items-center justify-center border border-blue-500/30 mr-4">
-              <span class="text-xs font-mono text-blue-400">md</span>
-            </div>
-            <div class="flex-1 h-3 bg-dark-800 rounded-full overflow-hidden">
-              <div class="h-full bg-blue-500/50 rounded-full" style="width: 45%"></div>
-            </div>
-            <span class="ml-4 text-sm text-neutral-400 w-24">768px+</span>
-          </div>
-          <div class="flex items-center">
-            <div class="w-12 h-8 bg-purple-500/20 rounded flex items-center justify-center border border-purple-500/30 mr-4">
-              <span class="text-xs font-mono text-purple-400">lg</span>
-            </div>
-            <div class="flex-1 h-3 bg-dark-800 rounded-full overflow-hidden">
-              <div class="h-full bg-purple-500/50 rounded-full" style="width: 65%"></div>
-            </div>
-            <span class="ml-4 text-sm text-neutral-400 w-24">1024px+</span>
-          </div>
-          <div class="flex items-center">
-            <div class="w-12 h-8 bg-pink-500/20 rounded flex items-center justify-center border border-pink-500/30 mr-4">
-              <span class="text-xs font-mono text-pink-400">xl</span>
-            </div>
-            <div class="flex-1 h-3 bg-dark-800 rounded-full overflow-hidden">
-              <div class="h-full bg-pink-500/50 rounded-full" style="width: 85%"></div>
-            </div>
-            <span class="ml-4 text-sm text-neutral-400 w-24">1280px+</span>
-          </div>
-          <div class="flex items-center">
-            <div class="w-12 h-8 bg-orange-500/20 rounded flex items-center justify-center border border-orange-500/30 mr-4">
-              <span class="text-xs font-mono text-orange-400">2xl</span>
-            </div>
-            <div class="flex-1 h-3 bg-dark-800 rounded-full overflow-hidden">
-              <div class="h-full bg-orange-500/50 rounded-full" style="width: 100%"></div>
-            </div>
-            <span class="ml-4 text-sm text-neutral-400 w-24">1536px+</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Personalizaçêo -->
-      <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4">⚙️ Customizando Breakpoints</h3>
-        <div class="bg-dark-800 rounded-lg p-4 font-mono text-sm overflow-x-auto">
-          <pre class="text-neutral-300">
+&lt;/div&gt;</pre> </div> </div> </section> <section id="topico-3" class="mb-16"> <div class="flex items-center space-x-3 mb-6"> <span class="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">3</span> <h2 class="text-2xl font-bold">📏 Breakpoints e Media Queries</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> <strong class="text-emerald-400">Breakpoints</strong> são pontos de largura onde o layout muda significativamente. Escolher breakpoints adequados é crucial para uma experiência consistente em diferentes dispositivos. </p> <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">📊 Breakpoints Padrão do Tailwind</h3> <div class="space-y-4"> <div class="flex items-center"> <div class="w-12 h-8 bg-dark-800 rounded flex items-center justify-center border border-dark-600 mr-4"> <span class="text-xs font-mono text-neutral-400">xs</span> </div> <div class="flex-1 h-3 bg-dark-800 rounded-full overflow-hidden"> <div class="h-full bg-neutral-600 rounded-full" style="width:10%"></div> </div> <span class="ml-4 text-sm text-neutral-400 w-24">0 - 639px</span> </div> <div class="flex items-center"> <div class="w-12 h-8 bg-emerald-500/20 rounded flex items-center justify-center border border-emerald-500/30 mr-4"> <span class="text-xs font-mono text-emerald-400">sm</span> </div> <div class="flex-1 h-3 bg-dark-800 rounded-full overflow-hidden"> <div class="h-full bg-emerald-500/50 rounded-full" style="width:25%"></div> </div> <span class="ml-4 text-sm text-neutral-400 w-24">640px+</span> </div> <div class="flex items-center"> <div class="w-12 h-8 bg-blue-500/20 rounded flex items-center justify-center border border-blue-500/30 mr-4"> <span class="text-xs font-mono text-blue-400">md</span> </div> <div class="flex-1 h-3 bg-dark-800 rounded-full overflow-hidden"> <div class="h-full bg-blue-500/50 rounded-full" style="width:45%"></div> </div> <span class="ml-4 text-sm text-neutral-400 w-24">768px+</span> </div> <div class="flex items-center"> <div class="w-12 h-8 bg-purple-500/20 rounded flex items-center justify-center border border-purple-500/30 mr-4"> <span class="text-xs font-mono text-purple-400">lg</span> </div> <div class="flex-1 h-3 bg-dark-800 rounded-full overflow-hidden"> <div class="h-full bg-purple-500/50 rounded-full" style="width:65%"></div> </div> <span class="ml-4 text-sm text-neutral-400 w-24">1024px+</span> </div> <div class="flex items-center"> <div class="w-12 h-8 bg-pink-500/20 rounded flex items-center justify-center border border-pink-500/30 mr-4"> <span class="text-xs font-mono text-pink-400">xl</span> </div> <div class="flex-1 h-3 bg-dark-800 rounded-full overflow-hidden"> <div class="h-full bg-pink-500/50 rounded-full" style="width:85%"></div> </div> <span class="ml-4 text-sm text-neutral-400 w-24">1280px+</span> </div> <div class="flex items-center"> <div class="w-12 h-8 bg-orange-500/20 rounded flex items-center justify-center border border-orange-500/30 mr-4"> <span class="text-xs font-mono text-orange-400">2xl</span> </div> <div class="flex-1 h-3 bg-dark-800 rounded-full overflow-hidden"> <div class="h-full bg-orange-500/50 rounded-full" style="width:100%"></div> </div> <span class="ml-4 text-sm text-neutral-400 w-24">1536px+</span> </div> </div> </div> <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">⚙️ Customizando Breakpoints</h3> <div class="bg-dark-800 rounded-lg p-4 font-mono text-sm overflow-x-auto"> <pre class="text-neutral-300">
 <span class="text-purple-400">// tailwind.config.js</span>
 module.exports = {
   theme: {
@@ -436,119 +112,13 @@ module.exports = {
 }
 
 <span class="text-purple-400">// Uso em HTML</span>
-&lt;div class="<span class="text-blue-400">tablet:grid-cols-2 desktop:grid-cols-4</span>"&gt;</pre>
-        </div>
-      </div>
-
-      <!-- Media Queries -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600">
-          <h3 class="text-lg font-semibold text-emerald-400 mb-4">📱 Media Queries Comuns</h3>
-          <div class="space-y-3 font-mono text-sm">
-            <div class="p-3 bg-dark-800 rounded-lg">
-              <span class="text-emerald-400">min-width</span>
-              <p class="text-xs text-neutral-400 mt-1">Aplica em telas maiores que X</p>
-            </div>
-            <div class="p-3 bg-dark-800 rounded-lg">
-              <span class="text-blue-400">max-width</span>
-              <p class="text-xs text-neutral-400 mt-1">Aplica em telas menores que X</p>
-            </div>
-            <div class="p-3 bg-dark-800 rounded-lg">
-              <span class="text-purple-400">orientation</span>
-              <p class="text-xs text-neutral-400 mt-1">portrait ou landscape</p>
-            </div>
-            <div class="p-3 bg-dark-800 rounded-lg">
-              <span class="text-pink-400">hover</span>
-              <p class="text-xs text-neutral-400 mt-1">Dispositivos com mouse</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600">
-          <h3 class="text-lg font-semibold text-emerald-400 mb-4">🎯 Modificadores Tailwind</h3>
-          <div class="space-y-3 font-mono text-sm">
-            <div class="p-3 bg-dark-800 rounded-lg">
-              <span class="text-emerald-400">portrait:</span>
-              <p class="text-xs text-neutral-400 mt-1">Orientaçêo vertical</p>
-            </div>
-            <div class="p-3 bg-dark-800 rounded-lg">
-              <span class="text-blue-400">landscape:</span>
-              <p class="text-xs text-neutral-400 mt-1">Orientaçêo horizontal</p>
-            </div>
-            <div class="p-3 bg-dark-800 rounded-lg">
-              <span class="text-purple-400">print:</span>
-              <p class="text-xs text-neutral-400 mt-1">Estilos para impressêo</p>
-            </div>
-            <div class="p-3 bg-dark-800 rounded-lg">
-              <span class="text-pink-400">motion-safe:</span>
-              <p class="text-xs text-neutral-400 mt-1">Se animações permitidas</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tópico 4 -->
-    <section id="topico-4" class="mb-16">
-      <div class="flex items-center space-x-3 mb-6">
-        <span class="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">4</span>
-        <h2 class="text-2xl font-bold">📦 Container Queries (CSS Moderno)</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        <strong class="text-emerald-400">Container Queries</strong> sêo uma evoluçêo das media
-        queries. Ao invés de responder ao viewport, componentes respondem ao tamanho do
-        seu container pai - perfeito para componentes reutilizáveis em dashboards.
-      </p>
-
-      <!-- Comparaçêo -->
-      <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4">🔄 Media Query vs Container Query</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="bg-dark-800 p-4 rounded-lg">
-            <h4 class="font-semibold text-neutral-200 mb-3">Media Query (Viewport)</h4>
-            <div class="border-2 border-dashed border-dark-600 p-4 rounded">
-              <div class="text-xs text-neutral-500 mb-2">Viewport: 1200px</div>
-              <div class="grid grid-cols-3 gap-2">
-                <div class="bg-blue-500/20 p-2 rounded text-center text-xs text-blue-400">Card</div>
-                <div class="bg-blue-500/20 p-2 rounded text-center text-xs text-blue-400">Card</div>
-                <div class="bg-blue-500/20 p-2 rounded text-center text-xs text-blue-400">Card</div>
-              </div>
-            </div>
-            <p class="text-xs text-neutral-400 mt-2">Todos os cards respondem ao tamanho da janela</p>
-          </div>
-
-          <div class="bg-dark-800 p-4 rounded-lg">
-            <h4 class="font-semibold text-neutral-200 mb-3">Container Query (Container)</h4>
-            <div class="grid grid-cols-2 gap-4">
-              <div class="border-2 border-dashed border-emerald-500/30 p-2 rounded">
-                <div class="text-xs text-emerald-400 mb-2">Container: 300px</div>
-                <div class="bg-emerald-500/20 p-3 rounded text-center text-xs text-emerald-400">Card (stacked)</div>
-              </div>
-              <div class="border-2 border-dashed border-emerald-500/30 p-2 rounded">
-                <div class="text-xs text-emerald-400 mb-2">Container: 600px</div>
-                <div class="grid grid-cols-2 gap-1">
-                  <div class="bg-emerald-500/20 p-2 rounded text-center text-[10px] text-emerald-400">Card</div>
-                  <div class="bg-emerald-500/20 p-2 rounded text-center text-[10px] text-emerald-400">Card</div>
-                </div>
-              </div>
-            </div>
-            <p class="text-xs text-neutral-400 mt-2">Cada card responde ao seu próprio container</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Implementaçêo -->
-      <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4">💻 Implementaçêo com Tailwind</h3>
-        <div class="bg-dark-800 rounded-lg p-4 font-mono text-sm overflow-x-auto">
-          <pre class="text-neutral-300">
+&lt;div class="<span class="text-blue-400">tablet:grid-cols-2 desktop:grid-cols-4</span>"&gt;</pre> </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6"> <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">📱 Media Queries Comuns</h3> <div class="space-y-3 font-mono text-sm"> <div class="p-3 bg-dark-800 rounded-lg"> <span class="text-emerald-400">min-width</span> <p class="text-xs text-neutral-400 mt-1">Aplica em telas maiores que X</p> </div> <div class="p-3 bg-dark-800 rounded-lg"> <span class="text-blue-400">max-width</span> <p class="text-xs text-neutral-400 mt-1">Aplica em telas menores que X</p> </div> <div class="p-3 bg-dark-800 rounded-lg"> <span class="text-purple-400">orientation</span> <p class="text-xs text-neutral-400 mt-1">portrait ou landscape</p> </div> <div class="p-3 bg-dark-800 rounded-lg"> <span class="text-pink-400">hover</span> <p class="text-xs text-neutral-400 mt-1">Dispositivos com mouse</p> </div> </div> </div> <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">🎯 Modificadores Tailwind</h3> <div class="space-y-3 font-mono text-sm"> <div class="p-3 bg-dark-800 rounded-lg"> <span class="text-emerald-400">portrait:</span> <p class="text-xs text-neutral-400 mt-1">Orientação vertical</p> </div> <div class="p-3 bg-dark-800 rounded-lg"> <span class="text-blue-400">landscape:</span> <p class="text-xs text-neutral-400 mt-1">Orientação horizontal</p> </div> <div class="p-3 bg-dark-800 rounded-lg"> <span class="text-purple-400">print:</span> <p class="text-xs text-neutral-400 mt-1">Estilos para impressão</p> </div> <div class="p-3 bg-dark-800 rounded-lg"> <span class="text-pink-400">motion-safe:</span> <p class="text-xs text-neutral-400 mt-1">Se animações permitidas</p> </div> </div> </div> </div> </section> <section id="topico-4" class="mb-16"> <div class="flex items-center space-x-3 mb-6"> <span class="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">4</span> <h2 class="text-2xl font-bold">📦 Container Queries (CSS Moderno)</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> <strong class="text-emerald-400">Container Queries</strong> são uma evolução das media queries. Ao invés de responder ao viewport, componentes respondem ao tamanho do seu container pai - perfeito para componentes reutilizáveis em dashboards. </p> <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">🔄 Media Query vs Container Query</h3> <div class="grid grid-cols-1 md:grid-cols-2 gap-6"> <div class="bg-dark-800 p-4 rounded-lg"> <h4 class="font-semibold text-neutral-200 mb-3">Media Query (Viewport)</h4> <div class="border-2 border-dashed border-dark-600 p-4 rounded"> <div class="text-xs text-neutral-500 mb-2">Viewport: 1200px</div> <div class="grid grid-cols-3 gap-2"> <div class="bg-blue-500/20 p-2 rounded text-center text-xs text-blue-400">Card</div> <div class="bg-blue-500/20 p-2 rounded text-center text-xs text-blue-400">Card</div> <div class="bg-blue-500/20 p-2 rounded text-center text-xs text-blue-400">Card</div> </div> </div> <p class="text-xs text-neutral-400 mt-2">Todos os cards respondem ao tamanho da janela</p> </div> <div class="bg-dark-800 p-4 rounded-lg"> <h4 class="font-semibold text-neutral-200 mb-3">Container Query (Container)</h4> <div class="grid grid-cols-2 gap-4"> <div class="border-2 border-dashed border-emerald-500/30 p-2 rounded"> <div class="text-xs text-emerald-400 mb-2">Container: 300px</div> <div class="bg-emerald-500/20 p-3 rounded text-center text-xs text-emerald-400">Card (stacked)</div> </div> <div class="border-2 border-dashed border-emerald-500/30 p-2 rounded"> <div class="text-xs text-emerald-400 mb-2">Container: 600px</div> <div class="grid grid-cols-2 gap-1"> <div class="bg-emerald-500/20 p-2 rounded text-center text-[10px] text-emerald-400">Card</div> <div class="bg-emerald-500/20 p-2 rounded text-center text-[10px] text-emerald-400">Card</div> </div> </div> </div> <p class="text-xs text-neutral-400 mt-2">Cada card responde ao seu próprio container</p> </div> </div> </div> <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">💻 Implementação com Tailwind</h3> <div class="bg-dark-800 rounded-lg p-4 font-mono text-sm overflow-x-auto"> <pre class="text-neutral-300">
 <span class="text-purple-400">&lt;!-- Container com query --&gt;</span>
 &lt;div class="<span class="text-emerald-400">@container</span>"&gt;
 
   <span class="text-purple-400">&lt;!-- Componente que responde ao container --&gt;</span>
   &lt;div class="
-    <span class="text-emerald-400">flex flex-col</span>              <span class="text-purple-400">{/* Padrêo: coluna */}</span>
+    <span class="text-emerald-400">flex flex-col</span>              <span class="text-purple-400">{/* Padrão: coluna */}</span>
     <span class="text-blue-400">@md:flex-row</span>               <span class="text-purple-400">{/* Container 28rem+: linha */}</span>
     <span class="text-purple-400">@lg:grid @lg:grid-cols-3</span>  <span class="text-purple-400">{/* Container 32rem+: grid */}</span>
   "&gt;
@@ -565,73 +135,7 @@ module.exports = {
 @md  =  28rem (448px)
 @lg  =  32rem (512px)
 @xl  =  36rem (576px)
-@2xl =  42rem (672px)</pre>
-        </div>
-      </div>
-
-      <!-- Casos de Uso -->
-      <div class="bg-primary/10 rounded-xl p-6 border border-primary/30">
-        <h3 class="text-lg font-semibold text-primary mb-3">🎯 Casos de Uso Ideais</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <ul class="space-y-2 text-sm text-neutral-300">
-            <li>• Cards que aparecem em sidebars e áreas principais</li>
-            <li>• Widgets de dashboard reutilizáveis</li>
-            <li>• Componentes de biblioteca de UI</li>
-          </ul>
-          <ul class="space-y-2 text-sm text-neutral-300">
-            <li>• Tabelas que mudam entre grid/lista</li>
-            <li>• Gráficos que adaptam a visualizaçêo</li>
-            <li>• Cards de perfil em diferentes contextos</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tópico 5 -->
-    <section id="topico-5" class="mb-16">
-      <div class="flex items-center space-x-3 mb-6">
-        <span class="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">5</span>
-        <h2 class="text-2xl font-bold">📊 Estratégias para Dashboards Responsivos</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Dashboards têm desafios únicos de responsividade devido à densidade de informaçêo.
-        <strong class="text-emerald-400">Estratégias específicas</strong> sêo necessárias para
-        manter a usabilidade em todas as telas sem perder dados importantes.
-      </p>
-
-      <!-- Estratégia 1: Priorizaçêo -->
-      <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4">📌 Estratégia 1: Priorizaçêo de Conteúdo</h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="bg-dark-800 p-4 rounded-lg border-l-4 border-emerald-400">
-            <h4 class="font-semibold text-emerald-400 text-sm">Desktop: Tudo Visível</h4>
-            <div class="mt-3 grid grid-cols-4 gap-1">
-              <div class="h-8 bg-emerald-500/30 rounded"></div>
-              <div class="h-8 bg-emerald-500/30 rounded"></div>
-              <div class="h-8 bg-emerald-500/30 rounded"></div>
-              <div class="h-8 bg-emerald-500/30 rounded"></div>
-            </div>
-          </div>
-          <div class="bg-dark-800 p-4 rounded-lg border-l-4 border-blue-400">
-            <h4 class="font-semibold text-blue-400 text-sm">Tablet: Secundários Ocultos</h4>
-            <div class="mt-3 grid grid-cols-2 gap-1">
-              <div class="h-8 bg-blue-500/30 rounded"></div>
-              <div class="h-8 bg-blue-500/30 rounded"></div>
-              <div class="h-8 bg-dark-600 rounded opacity-50"></div>
-              <div class="h-8 bg-dark-600 rounded opacity-50"></div>
-            </div>
-          </div>
-          <div class="bg-dark-800 p-4 rounded-lg border-l-4 border-purple-400">
-            <h4 class="font-semibold text-purple-400 text-sm">Mobile: Só Essenciais</h4>
-            <div class="mt-3 space-y-1">
-              <div class="h-8 bg-purple-500/30 rounded"></div>
-              <div class="h-8 bg-purple-500/30 rounded"></div>
-            </div>
-          </div>
-        </div>
-        <div class="mt-4 bg-dark-800 rounded-lg p-4 font-mono text-sm overflow-x-auto">
-          <pre class="text-neutral-300">
+@2xl =  42rem (672px)</pre> </div> </div> <div class="bg-primary/10 rounded-xl p-6 border border-primary/30"> <h3 class="text-lg font-semibold text-primary mb-3">🎯 Casos de Uso Ideais</h3> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <ul class="space-y-2 text-sm text-neutral-300"> <li>• Cards que aparecem em sidebars e áreas principais</li> <li>• Widgets de dashboard reutilizáveis</li> <li>• Componentes de biblioteca de UI</li> </ul> <ul class="space-y-2 text-sm text-neutral-300"> <li>• Tabelas que mudam entre grid/lista</li> <li>• Gráficos que adaptam a visualização</li> <li>• Cards de perfil em diferentes contextos</li> </ul> </div> </div> </section> <section id="topico-5" class="mb-16"> <div class="flex items-center space-x-3 mb-6"> <span class="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">5</span> <h2 class="text-2xl font-bold">📊 Estratégias para Dashboards Responsivos</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Dashboards têm desafios únicos de responsividade devido à densidade de informação. <strong class="text-emerald-400">Estratégias específicas</strong> são necessárias para manter a usabilidade em todas as telas sem perder dados importantes. </p> <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">📌 Estratégia 1: Priorização de Conteúdo</h3> <div class="grid grid-cols-1 md:grid-cols-3 gap-4"> <div class="bg-dark-800 p-4 rounded-lg border-l-4 border-emerald-400"> <h4 class="font-semibold text-emerald-400 text-sm">Desktop: Tudo Visível</h4> <div class="mt-3 grid grid-cols-4 gap-1"> <div class="h-8 bg-emerald-500/30 rounded"></div> <div class="h-8 bg-emerald-500/30 rounded"></div> <div class="h-8 bg-emerald-500/30 rounded"></div> <div class="h-8 bg-emerald-500/30 rounded"></div> </div> </div> <div class="bg-dark-800 p-4 rounded-lg border-l-4 border-blue-400"> <h4 class="font-semibold text-blue-400 text-sm">Tablet: Secundários Ocultos</h4> <div class="mt-3 grid grid-cols-2 gap-1"> <div class="h-8 bg-blue-500/30 rounded"></div> <div class="h-8 bg-blue-500/30 rounded"></div> <div class="h-8 bg-dark-600 rounded opacity-50"></div> <div class="h-8 bg-dark-600 rounded opacity-50"></div> </div> </div> <div class="bg-dark-800 p-4 rounded-lg border-l-4 border-purple-400"> <h4 class="font-semibold text-purple-400 text-sm">Mobile: Só Essenciais</h4> <div class="mt-3 space-y-1"> <div class="h-8 bg-purple-500/30 rounded"></div> <div class="h-8 bg-purple-500/30 rounded"></div> </div> </div> </div> <div class="mt-4 bg-dark-800 rounded-lg p-4 font-mono text-sm overflow-x-auto"> <pre class="text-neutral-300">
 <span class="text-purple-400">&lt;!-- KPI menos importante: oculto em mobile --&gt;</span>
 &lt;div class="<span class="text-emerald-400">hidden md:block</span>"&gt;
   KPI Secundário
@@ -640,305 +144,7 @@ module.exports = {
 <span class="text-purple-400">&lt;!-- KPI crítico: sempre visível --&gt;</span>
 &lt;div class="<span class="text-emerald-400">block</span>"&gt;
   KPI Principal
-&lt;/div&gt;</pre>
-        </div>
-      </div>
-
-      <!-- Estratégia 2: Reorganizaçêo -->
-      <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4">🔀 Estratégia 2: Reorganizaçêo de Layout</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div>
-            <p class="text-sm text-neutral-400 mb-3">Desktop: Sidebar + Conteúdo lado a lado</p>
-            <div class="bg-dark-800 rounded-lg p-3 flex gap-2 h-32">
-              <div class="w-1/4 bg-dark-600 rounded"></div>
-              <div class="flex-1 bg-dark-700 rounded"></div>
-            </div>
-          </div>
-          <div>
-            <p class="text-sm text-neutral-400 mb-3">Mobile: Sidebar vira drawer/bottom nav</p>
-            <div class="bg-dark-800 rounded-lg p-3 h-32 flex flex-col">
-              <div class="flex-1 bg-dark-700 rounded mb-2"></div>
-              <div class="h-8 bg-dark-600 rounded"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Estratégia 3: Simplificaçêo -->
-      <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4">🎯 Estratégia 3: Simplificaçêo de Componentes</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Tabela Simplificada -->
-          <div>
-            <h4 class="text-sm font-medium text-neutral-300 mb-2">Tabela → Cards em Mobile</h4>
-            <div class="space-y-2">
-              <div class="bg-dark-800 p-3 rounded-lg text-xs">
-                <div class="flex justify-between mb-1">
-                  <span class="text-neutral-400">Nome</span>
-                  <span class="text-neutral-200">Joêo Silva</span>
-                </div>
-                <div class="flex justify-between mb-1">
-                  <span class="text-neutral-400">Email</span>
-                  <span class="text-neutral-200">joao@email.com</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-neutral-400">Status</span>
-                  <span class="text-emerald-400">Ativo</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Gráfico Simplificado -->
-          <div>
-            <h4 class="text-sm font-medium text-neutral-300 mb-2">Gráfico Complexo → Métricas</h4>
-            <div class="bg-dark-800 p-3 rounded-lg space-y-2">
-              <div class="flex justify-between items-center">
-                <span class="text-xs text-neutral-400">Vendas</span>
-                <div class="flex items-center">
-                  <div class="w-24 h-2 bg-dark-600 rounded-full mr-2">
-                    <div class="w-3/4 h-full bg-emerald-500 rounded-full"></div>
-                  </div>
-                  <span class="text-xs text-emerald-400">75%</span>
-                </div>
-              </div>
-              <div class="flex justify-between items-center">
-                <span class="text-xs text-neutral-400">Meta</span>
-                <div class="flex items-center">
-                  <div class="w-24 h-2 bg-dark-600 rounded-full mr-2">
-                    <div class="w-1/2 h-full bg-blue-500 rounded-full"></div>
-                  </div>
-                  <span class="text-xs text-blue-400">50%</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tópico 6 -->
-    <section id="topico-6" class="mb-16">
-      <div class="flex items-center space-x-3 mb-6">
-        <span class="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">6</span>
-        <h2 class="text-2xl font-bold">🧪 Testando Responsividade</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Testar <strong class="text-emerald-400">responsividade</strong> vai além de redimensionar
-        a janela do navegador. Existem ferramentas e técnicas específicas para garantir
-        que seu dashboard funcione em todos os cenários.
-      </p>
-
-      <!-- Ferramentas -->
-      <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4">🛠️ Ferramentas de Teste</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="bg-dark-800 p-4 rounded-lg">
-            <h4 class="font-semibold text-neutral-200 mb-2">Chrome DevTools</h4>
-            <p class="text-sm text-neutral-400 mb-2">Device Mode integrado</p>
-            <code class="text-xs bg-dark-700 px-2 py-1 rounded text-emerald-400">F12 → Ctrl+Shift+M</code>
-          </div>
-          <div class="bg-dark-800 p-4 rounded-lg">
-            <h4 class="font-semibold text-neutral-200 mb-2">Firefox Responsive Mode</h4>
-            <p class="text-sm text-neutral-400 mb-2">Simulador com presets</p>
-            <code class="text-xs bg-dark-700 px-2 py-1 rounded text-emerald-400">Ctrl+Shift+M</code>
-          </div>
-          <div class="bg-dark-800 p-4 rounded-lg">
-            <h4 class="font-semibold text-neutral-200 mb-2">Responsively App</h4>
-            <p class="text-sm text-neutral-400 mb-2">Múltiplos viewports lado a lado</p>
-            <code class="text-xs bg-dark-700 px-2 py-1 rounded text-blue-400">responsively.app</code>
-          </div>
-          <div class="bg-dark-800 p-4 rounded-lg">
-            <h4 class="font-semibold text-neutral-200 mb-2">BrowserStack</h4>
-            <p class="text-sm text-neutral-400 mb-2">Dispositivos reais na nuvem</p>
-            <code class="text-xs bg-dark-700 px-2 py-1 rounded text-blue-400">browserstack.com</code>
-          </div>
-          <div class="bg-dark-800 p-4 rounded-lg">
-            <h4 class="font-semibold text-neutral-200 mb-2">Polypane</h4>
-            <p class="text-sm text-neutral-400 mb-2">Browser para devs</p>
-            <code class="text-xs bg-dark-700 px-2 py-1 rounded text-blue-400">polypane.app</code>
-          </div>
-          <div class="bg-dark-800 p-4 rounded-lg">
-            <h4 class="font-semibold text-neutral-200 mb-2">Lighthouse</h4>
-            <p class="text-sm text-neutral-400 mb-2">Auditoria de mobile</p>
-            <code class="text-xs bg-dark-700 px-2 py-1 rounded text-emerald-400">DevTools → Lighthouse</code>
-          </div>
-        </div>
-      </div>
-
-      <!-- Checklist -->
-      <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4">✅ Checklist de Responsividade</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="space-y-3">
-            <h4 class="font-semibold text-neutral-200">Layout</h4>
-            <ul class="space-y-2 text-sm text-neutral-300">
-              <li class="flex items-center space-x-2">
-                <span class="text-emerald-400">□</span>
-                <span>Sem scroll horizontal em nenhum viewport</span>
-              </li>
-              <li class="flex items-center space-x-2">
-                <span class="text-emerald-400">□</span>
-                <span>Conteúdo nêo fica cortado nas bordas</span>
-              </li>
-              <li class="flex items-center space-x-2">
-                <span class="text-emerald-400">□</span>
-                <span>Espaçamentos adequados em mobile</span>
-              </li>
-              <li class="flex items-center space-x-2">
-                <span class="text-emerald-400">□</span>
-                <span>Cards e tabelas adaptam corretamente</span>
-              </li>
-            </ul>
-          </div>
-          <div class="space-y-3">
-            <h4 class="font-semibold text-neutral-200">Interaçêo</h4>
-            <ul class="space-y-2 text-sm text-neutral-300">
-              <li class="flex items-center space-x-2">
-                <span class="text-emerald-400">□</span>
-                <span>Touch targets mínimo 44x44px</span>
-              </li>
-              <li class="flex items-center space-x-2">
-                <span class="text-emerald-400">□</span>
-                <span>Navegaçêo funciona em touch</span>
-              </li>
-              <li class="flex items-center space-x-2">
-                <span class="text-emerald-400">□</span>
-                <span>Formulários usáveis em mobile</span>
-              </li>
-              <li class="flex items-center space-x-2">
-                <span class="text-emerald-400">□</span>
-                <span>Modals/dropdowns acessíveis</span>
-              </li>
-            </ul>
-          </div>
-          <div class="space-y-3">
-            <h4 class="font-semibold text-neutral-200">Tipografia</h4>
-            <ul class="space-y-2 text-sm text-neutral-300">
-              <li class="flex items-center space-x-2">
-                <span class="text-emerald-400">□</span>
-                <span>Texto legível (min 16px em mobile)</span>
-              </li>
-              <li class="flex items-center space-x-2">
-                <span class="text-emerald-400">□</span>
-                <span>Line-height adequado</span>
-              </li>
-              <li class="flex items-center space-x-2">
-                <span class="text-emerald-400">□</span>
-                <span>Títulos nêo quebram de forma estranha</span>
-              </li>
-            </ul>
-          </div>
-          <div class="space-y-3">
-            <h4 class="font-semibold text-neutral-200">Performance</h4>
-            <ul class="space-y-2 text-sm text-neutral-300">
-              <li class="flex items-center space-x-2">
-                <span class="text-emerald-400">□</span>
-                <span>Imagens responsivas (srcset)</span>
-              </li>
-              <li class="flex items-center space-x-2">
-                <span class="text-emerald-400">□</span>
-                <span>Carregamento rápido em 3G</span>
-              </li>
-              <li class="flex items-center space-x-2">
-                <span class="text-emerald-400">□</span>
-                <span>Lighthouse mobile score > 90</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- Dica Final -->
-      <div class="bg-primary/10 rounded-xl p-6 border border-primary/30">
-        <h3 class="text-lg font-semibold text-primary mb-3">💡 Dica Profissional</h3>
-        <p class="text-neutral-300 text-sm">
-          Teste em <strong>dispositivos reais</strong> sempre que possível. Emuladores sêo
-          ótimos para desenvolvimento, mas nada substitui a experiência real de usar seu
-          dashboard em um smartphone ou tablet físico. Preste atençêo especial a gestos
-          de swipe, zoom e a experiência com uma mêo só.
-        </p>
-      </div>
-    </section>
-
-    <!-- Resumo Final -->
-    <section class="bg-dark-800 rounded-2xl p-8 border border-dark-600">
-      <h2 class="text-2xl font-bold mb-6 flex items-center">
-        <span class="mr-3">📝</span> Resumo do Módulo
-      </h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-        <div>
-          <h3 class="font-semibold text-emerald-400 mb-3">O que aprendemos:</h3>
-          <ul class="space-y-2 text-neutral-300">
-            <li class="flex items-center space-x-2">
-              <span class="text-emerald-400">✓</span>
-              <span>Fundamentos do design responsivo</span>
-            </li>
-            <li class="flex items-center space-x-2">
-              <span class="text-emerald-400">✓</span>
-              <span>Mobile-first vs Desktop-first</span>
-            </li>
-            <li class="flex items-center space-x-2">
-              <span class="text-emerald-400">✓</span>
-              <span>Breakpoints e media queries</span>
-            </li>
-            <li class="flex items-center space-x-2">
-              <span class="text-emerald-400">✓</span>
-              <span>Container queries modernas</span>
-            </li>
-            <li class="flex items-center space-x-2">
-              <span class="text-emerald-400">✓</span>
-              <span>Estratégias para dashboards</span>
-            </li>
-            <li class="flex items-center space-x-2">
-              <span class="text-emerald-400">✓</span>
-              <span>Ferramentas e testes de responsividade</span>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="font-semibold text-emerald-400 mb-3">Próximo módulo:</h3>
-          <p class="text-neutral-300 mb-4">
-            No Módulo 1.8, você aprenderá sobre <strong>Dark Mode e Temas</strong> -
-            implementando sistemas de tema completos, persistência de preferências,
-            e criando experiências visuais personalizáveis.
-          </p>
-          <a href="modulo-1-8.html" class="text-emerald-400 hover:text-emerald-300 font-medium">
-            Ir para Módulo 1.8 →
-          </a>
-        </div>
-      </div>
-
-      <div class="flex flex-col sm:flex-row gap-4">
-        <a href="modulo-1-6.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">
-          ← Módulo Anterior
-        </a>
-        <a href="modulo-1-8.html" class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors">
-          Próximo Módulo →
-        </a>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-dark-800/50 border-t border-dark-600 py-8 mt-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <p class="text-neutral-400 text-sm">
-        📊 Dashboard Mastery - Supercurso de Dashboards Profissionais
-      </p>
-      <p class="text-neutral-500 text-xs mt-2">
-        © 2025 ARCKHÉ AI - Todos os direitos reservados
-      </p>
-    </div>
-  </footer>
-
-  <!-- Theme Toggle Script -->
-  <script>
-    const themeToggle = document.getElementById('theme-toggle');
+&lt;/div&gt;</pre> </div> </div> <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">🔀 Estratégia 2: Reorganização de Layout</h3> <div class="grid grid-cols-1 md:grid-cols-2 gap-6"> <div> <p class="text-sm text-neutral-400 mb-3">Desktop: Sidebar + Conteúdo lado a lado</p> <div class="bg-dark-800 rounded-lg p-3 flex gap-2 h-32"> <div class="w-1/4 bg-dark-600 rounded"></div> <div class="flex-1 bg-dark-700 rounded"></div> </div> </div> <div> <p class="text-sm text-neutral-400 mb-3">Mobile: Sidebar vira drawer/bottom nav</p> <div class="bg-dark-800 rounded-lg p-3 h-32 flex flex-col"> <div class="flex-1 bg-dark-700 rounded mb-2"></div> <div class="h-8 bg-dark-600 rounded"></div> </div> </div> </div> </div> <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">🎯 Estratégia 3: Simplificação de Componentes</h3> <div class="grid grid-cols-1 md:grid-cols-2 gap-6"> <div> <h4 class="text-sm font-medium text-neutral-300 mb-2">Tabela → Cards em Mobile</h4> <div class="space-y-2"> <div class="bg-dark-800 p-3 rounded-lg text-xs"> <div class="flex justify-between mb-1"> <span class="text-neutral-400">Nome</span> <span class="text-neutral-200">João Silva</span> </div> <div class="flex justify-between mb-1"> <span class="text-neutral-400">Email</span> <span class="text-neutral-200">joao@email.com</span> </div> <div class="flex justify-between"> <span class="text-neutral-400">Status</span> <span class="text-emerald-400">Ativo</span> </div> </div> </div> </div> <div> <h4 class="text-sm font-medium text-neutral-300 mb-2">Gráfico Complexo → Métricas</h4> <div class="bg-dark-800 p-3 rounded-lg space-y-2"> <div class="flex justify-between items-center"> <span class="text-xs text-neutral-400">Vendas</span> <div class="flex items-center"> <div class="w-24 h-2 bg-dark-600 rounded-full mr-2"> <div class="w-3/4 h-full bg-emerald-500 rounded-full"></div> </div> <span class="text-xs text-emerald-400">75%</span> </div> </div> <div class="flex justify-between items-center"> <span class="text-xs text-neutral-400">Meta</span> <div class="flex items-center"> <div class="w-24 h-2 bg-dark-600 rounded-full mr-2"> <div class="w-1/2 h-full bg-blue-500 rounded-full"></div> </div> <span class="text-xs text-blue-400">50%</span> </div> </div> </div> </div> </div> </div> </section> <section id="topico-6" class="mb-16"> <div class="flex items-center space-x-3 mb-6"> <span class="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">6</span> <h2 class="text-2xl font-bold">🧪 Testando Responsividade</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Testar <strong class="text-emerald-400">responsividade</strong> vai além de redimensionar a janela do navegador. Existem ferramentas e técnicas específicas para garantir que seu dashboard funcione em todos os cenários. </p> <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">🛠️ Ferramentas de Teste</h3> <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"> <div class="bg-dark-800 p-4 rounded-lg"> <h4 class="font-semibold text-neutral-200 mb-2">Chrome DevTools</h4> <p class="text-sm text-neutral-400 mb-2">Device Mode integrado</p> <code class="text-xs bg-dark-700 px-2 py-1 rounded text-emerald-400">F12 → Ctrl+Shift+M</code> </div> <div class="bg-dark-800 p-4 rounded-lg"> <h4 class="font-semibold text-neutral-200 mb-2">Firefox Responsive Mode</h4> <p class="text-sm text-neutral-400 mb-2">Simulador com presets</p> <code class="text-xs bg-dark-700 px-2 py-1 rounded text-emerald-400">Ctrl+Shift+M</code> </div> <div class="bg-dark-800 p-4 rounded-lg"> <h4 class="font-semibold text-neutral-200 mb-2">Responsively App</h4> <p class="text-sm text-neutral-400 mb-2">Múltiplos viewports lado a lado</p> <code class="text-xs bg-dark-700 px-2 py-1 rounded text-blue-400">responsively.app</code> </div> <div class="bg-dark-800 p-4 rounded-lg"> <h4 class="font-semibold text-neutral-200 mb-2">BrowserStack</h4> <p class="text-sm text-neutral-400 mb-2">Dispositivos reais na nuvem</p> <code class="text-xs bg-dark-700 px-2 py-1 rounded text-blue-400">browserstack.com</code> </div> <div class="bg-dark-800 p-4 rounded-lg"> <h4 class="font-semibold text-neutral-200 mb-2">Polypane</h4> <p class="text-sm text-neutral-400 mb-2">Browser para devs</p> <code class="text-xs bg-dark-700 px-2 py-1 rounded text-blue-400">polypane.app</code> </div> <div class="bg-dark-800 p-4 rounded-lg"> <h4 class="font-semibold text-neutral-200 mb-2">Lighthouse</h4> <p class="text-sm text-neutral-400 mb-2">Auditoria de mobile</p> <code class="text-xs bg-dark-700 px-2 py-1 rounded text-emerald-400">DevTools → Lighthouse</code> </div> </div> </div> <div class="bg-dark-700/50 rounded-xl p-6 border border-dark-600 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">✅ Checklist de Responsividade</h3> <div class="grid grid-cols-1 md:grid-cols-2 gap-6"> <div class="space-y-3"> <h4 class="font-semibold text-neutral-200">Layout</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li class="flex items-center space-x-2"> <span class="text-emerald-400">□</span> <span>Sem scroll horizontal em nenhum viewport</span> </li> <li class="flex items-center space-x-2"> <span class="text-emerald-400">□</span> <span>Conteúdo não fica cortado nas bordas</span> </li> <li class="flex items-center space-x-2"> <span class="text-emerald-400">□</span> <span>Espaçamentos adequados em mobile</span> </li> <li class="flex items-center space-x-2"> <span class="text-emerald-400">□</span> <span>Cards e tabelas adaptam corretamente</span> </li> </ul> </div> <div class="space-y-3"> <h4 class="font-semibold text-neutral-200">Interação</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li class="flex items-center space-x-2"> <span class="text-emerald-400">□</span> <span>Touch targets mínimo 44x44px</span> </li> <li class="flex items-center space-x-2"> <span class="text-emerald-400">□</span> <span>Navegação funciona em touch</span> </li> <li class="flex items-center space-x-2"> <span class="text-emerald-400">□</span> <span>Formulários usáveis em mobile</span> </li> <li class="flex items-center space-x-2"> <span class="text-emerald-400">□</span> <span>Modals/dropdowns acessíveis</span> </li> </ul> </div> <div class="space-y-3"> <h4 class="font-semibold text-neutral-200">Tipografia</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li class="flex items-center space-x-2"> <span class="text-emerald-400">□</span> <span>Texto legível (min 16px em mobile)</span> </li> <li class="flex items-center space-x-2"> <span class="text-emerald-400">□</span> <span>Line-height adequado</span> </li> <li class="flex items-center space-x-2"> <span class="text-emerald-400">□</span> <span>Títulos não quebram de forma estranha</span> </li> </ul> </div> <div class="space-y-3"> <h4 class="font-semibold text-neutral-200">Performance</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li class="flex items-center space-x-2"> <span class="text-emerald-400">□</span> <span>Imagens responsivas (srcset)</span> </li> <li class="flex items-center space-x-2"> <span class="text-emerald-400">□</span> <span>Carregamento rápido em 3G</span> </li> <li class="flex items-center space-x-2"> <span class="text-emerald-400">□</span> <span>Lighthouse mobile score > 90</span> </li> </ul> </div> </div> </div> <div class="bg-primary/10 rounded-xl p-6 border border-primary/30"> <h3 class="text-lg font-semibold text-primary mb-3">💡 Dica Profissional</h3> <p class="text-neutral-300 text-sm"> Teste em <strong>dispositivos reais</strong> sempre que possível. Emuladores são ótimos para desenvolvimento, mas nada substitui a experiência real de usar seu dashboard em um smartphone ou tablet físico. Preste atenção especial a gestos de swipe, zoom e a experiência com uma mão só. </p> </div> </section> <section class="bg-dark-800 rounded-2xl p-8 border border-dark-600"> <h2 class="text-2xl font-bold mb-6 flex items-center"> <span class="mr-3">📝</span> Resumo do Módulo </h2> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8"> <div> <h3 class="font-semibold text-emerald-400 mb-3">O que aprendemos:</h3> <ul class="space-y-2 text-neutral-300"> <li class="flex items-center space-x-2"> <span class="text-emerald-400">✓</span> <span>Fundamentos do design responsivo</span> </li> <li class="flex items-center space-x-2"> <span class="text-emerald-400">✓</span> <span>Mobile-first vs Desktop-first</span> </li> <li class="flex items-center space-x-2"> <span class="text-emerald-400">✓</span> <span>Breakpoints e media queries</span> </li> <li class="flex items-center space-x-2"> <span class="text-emerald-400">✓</span> <span>Container queries modernas</span> </li> <li class="flex items-center space-x-2"> <span class="text-emerald-400">✓</span> <span>Estratégias para dashboards</span> </li> <li class="flex items-center space-x-2"> <span class="text-emerald-400">✓</span> <span>Ferramentas e testes de responsividade</span> </li> </ul> </div> <div> <h3 class="font-semibold text-emerald-400 mb-3">Próximo módulo:</h3> <p class="text-neutral-300 mb-4"> No Módulo 1.8, você aprenderá sobre <strong>Dark Mode e Temas</strong> - implementando sistemas de tema completos, persistência de preferências, e criando experiências visuais personalizáveis. </p> <a href="modulo-1-8.html" class="text-emerald-400 hover:text-emerald-300 font-medium"> Ir para Módulo 1.8 → </a> </div> </div> <div class="flex flex-col sm:flex-row gap-4"> <a href="modulo-1-6.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors"> ← Módulo Anterior </a> <a href="modulo-1-8.html" class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors"> Próximo Módulo → </a> </div> </section> </main> <footer class="bg-dark-800/50 border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center"> <p class="text-neutral-400 text-sm"> 📊 Dashboard Mastery - Supercurso de Dashboards Profissionais </p> <p class="text-neutral-500 text-xs mt-2"> © 2025 Arckhé - Todos os direitos reservados </p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const html = document.documentElement;
 
     if (localStorage.getItem('theme') === 'light') {
@@ -948,7 +154,45 @@ module.exports = {
     themeToggle.addEventListener('click', () => {
       html.classList.toggle('dark');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

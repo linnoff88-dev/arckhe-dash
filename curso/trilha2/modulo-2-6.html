@@ -1,12 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modulo 2.6 - Responsividade | Dashboard Mastery</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Modulo 2.6 - Responsividade | Dashboard Mastery</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -16,206 +39,7 @@
           }
         }
       }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>body { font-family: 'Inter', sans-serif; }</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <!-- Navigation Global -->
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-14">
-        <div class="flex items-center space-x-4">
-          <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300">
-            <span class="text-2xl">📊</span>
-            <span class="font-bold text-lg hidden sm:inline">Dashboard Mastery</span>
-          </a>
-          <span class="text-neutral-600">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
-        </div>
-        <!-- Trilhas + Theme Toggle -->
-        <div class="flex items-center space-x-1 sm:space-x-2">
-          <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors">
-            <span class="sm:hidden">T1</span>
-            <span class="hidden sm:inline">Fundamentos</span>
-          </a>
-          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10">
-            <span class="sm:hidden">T2</span>
-            <span class="hidden sm:inline">Tecnicas</span>
-          </a>
-          <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors">
-            <span class="sm:hidden">T3</span>
-            <span class="hidden sm:inline">Avancado</span>
-          </a>
-
-          <!-- Theme Toggle -->
-          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Breadcrumb -->
-  <div class="bg-dark-800/50 border-b border-dark-700">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-      <div class="flex items-center space-x-2 text-sm">
-        <a href="../../index.html" class="text-neutral-400 hover:text-white transition-colors">Inicio</a>
-        <span class="text-neutral-600">/</span>
-        <a href="index.html" class="text-neutral-400 hover:text-white transition-colors">Trilha 2</a>
-        <span class="text-neutral-600">/</span>
-        <span class="text-blue-400">Modulo 2.6</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Header -->
-  <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MODULO 2.6</span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">📱 Responsividade</h1>
-      <p class="text-lg text-neutral-400 max-w-2xl mx-auto mb-8">Criando dashboards que funcionam perfeitamente em qualquer dispositivo, de smartphones a monitores ultrawide.</p>
-
-      <!-- Stats Grid -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto">
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-2xl mb-1">📚</div>
-          <div class="text-sm text-neutral-400">6 Topicos</div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-2xl mb-1">⏱️</div>
-          <div class="text-sm text-neutral-400">55 min</div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-2xl mb-1">📊</div>
-          <div class="text-sm text-neutral-400">Intermediario</div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-2xl mb-1">🎯</div>
-          <div class="text-sm text-neutral-400">Pratico</div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Content -->
-  <main class="max-w-4xl mx-auto px-4 py-12">
-
-    <!-- Topico 1: Mobile-First Design -->
-    <section class="mb-16">
-      <div class="flex items-start gap-4 mb-6">
-        <div class="w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-lg flex-shrink-0">1</div>
-        <div>
-          <h2 class="text-2xl font-bold flex items-center gap-2">
-            <span>📲</span> Mobile-First Design
-          </h2>
-          <p class="text-neutral-400 mt-1">Comecando pelo menor e expandindo para o maior</p>
-        </div>
-      </div>
-
-      <div class="space-y-6">
-        <p class="text-neutral-300 leading-relaxed">
-          <strong class="text-blue-400">Mobile-First</strong> e uma filosofia de design onde voce comeca criando para telas pequenas e depois adiciona complexidade para telas maiores. Isso garante que a experiencia mobile nao seja uma adaptacao, mas sim o ponto de partida. O CSS base e para mobile, e media queries adicionam estilos para telas maiores.
-        </p>
-
-        <p class="text-neutral-300 leading-relaxed">
-          Tailwind CSS e <strong class="text-white">mobile-first por padrao</strong>. Classes sem prefixo (<code class="text-blue-400">p-4</code>) aplicam em todas telas. Classes com prefixo (<code class="text-blue-400">md:p-6</code>) aplicam apenas a partir daquele breakpoint. Isso inverte a logica tradicional de "desktop primeiro".
-        </p>
-
-        <!-- Box de Detalhamento -->
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-          <h4 class="font-semibold text-blue-400 mb-4">Box de Detalhamento</h4>
-          <div class="grid md:grid-cols-2 gap-6">
-            <div>
-              <h5 class="font-medium text-white mb-3">Mobile-First (Correto)</h5>
-              <ul class="space-y-2 text-sm text-neutral-300">
-                <li class="flex items-start gap-2">
-                  <span class="text-emerald-400">✓</span>
-                  <span>CSS base = mobile</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-emerald-400">✓</span>
-                  <span>Media queries adicionam para telas maiores</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-emerald-400">✓</span>
-                  <span>Prioriza conteudo essencial</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-emerald-400">✓</span>
-                  <span>Performance melhor em mobile</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-emerald-400">✓</span>
-                  <span><code class="text-blue-400">min-width</code> media queries</span>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h5 class="font-medium text-white mb-3">Desktop-First (Evitar)</h5>
-              <ul class="space-y-2 text-sm text-neutral-300">
-                <li class="flex items-start gap-2">
-                  <span class="text-red-400">✗</span>
-                  <span>CSS base = desktop</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-red-400">✗</span>
-                  <span>Media queries removem para telas menores</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-red-400">✗</span>
-                  <span>Mobile recebe CSS desnecessario</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-red-400">✗</span>
-                  <span>Experiencia mobile e "adaptacao"</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-red-400">✗</span>
-                  <span><code class="text-red-400">max-width</code> media queries</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Box de Dados -->
-        <div class="bg-gradient-to-r from-blue-900/20 to-dark-800 rounded-xl border border-blue-500/30 p-6">
-          <h4 class="font-semibold text-blue-400 mb-4">Box de Dados</h4>
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-            <div>
-              <div class="text-3xl font-bold text-white">60%+</div>
-              <div class="text-sm text-neutral-400">Trafego e mobile</div>
-            </div>
-            <div>
-              <div class="text-3xl font-bold text-white">53%</div>
-              <div class="text-sm text-neutral-400">Abandono se > 3s</div>
-            </div>
-            <div>
-              <div class="text-3xl font-bold text-white">100%</div>
-              <div class="text-sm text-neutral-400">Tailwind e mobile-first</div>
-            </div>
-            <div>
-              <div class="text-3xl font-bold text-white">-40%</div>
-              <div class="text-sm text-neutral-400">CSS desnecessario</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Codigo -->
-        <div class="bg-dark-800 rounded-xl border border-dark-600 overflow-hidden">
-          <div class="bg-dark-700 px-4 py-2 border-b border-dark-600">
-            <span class="text-sm text-neutral-400">mobile-first.html</span>
-          </div>
-          <pre class="p-4 text-sm overflow-x-auto"><code class="text-green-400">&lt;!-- Mobile-First com Tailwind --&gt;
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"> <span class="text-2xl">📊</span> <span class="font-bold text-lg hidden sm:inline">Dashboard Mastery</span> </a> <span class="text-neutral-600">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"> <span class="sm:hidden">T1</span> <span class="hidden sm:inline">Fundamentos</span> </a> <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10"> <span class="sm:hidden">T2</span> <span class="hidden sm:inline">Tecnicas</span> </a> <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"> <span class="sm:hidden">T3</span> <span class="hidden sm:inline">Avancado</span> </a> <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"> <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <div class="bg-dark-800/50 border-b border-dark-700"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3"> <div class="flex items-center space-x-2 text-sm"> <a href="../../index.html" class="text-neutral-400 hover:text-white transition-colors">Inicio</a> <span class="text-neutral-600">/</span> <a href="index.html" class="text-neutral-400 hover:text-white transition-colors">Trilha 2</a> <span class="text-neutral-600">/</span> <span class="text-blue-400">Modulo 2.6</span> </div> </div> </div> <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-4xl mx-auto px-4 text-center"> <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MODULO 2.6</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">📱 Responsividade</h1> <p class="text-lg text-neutral-400 max-w-2xl mx-auto mb-8">Criando dashboards que funcionam perfeitamente em qualquer dispositivo, de smartphones a monitores ultrawide.</p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-2xl mb-1">📚</div> <div class="text-sm text-neutral-400">6 Topicos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-2xl mb-1">⏱️</div> <div class="text-sm text-neutral-400">55 min</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-2xl mb-1">📊</div> <div class="text-sm text-neutral-400">Intermediario</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-2xl mb-1">🎯</div> <div class="text-sm text-neutral-400">Pratico</div> </div> </div> </div> </header> <main class="max-w-4xl mx-auto px-4 py-12"> <section class="mb-16"> <div class="flex items-start gap-4 mb-6"> <div class="w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-lg flex-shrink-0">1</div> <div> <h2 class="text-2xl font-bold flex items-center gap-2"> <span>📲</span> Mobile-First Design </h2> <p class="text-neutral-400 mt-1">Comecando pelo menor e expandindo para o maior</p> </div> </div> <div class="space-y-6"> <p class="text-neutral-300 leading-relaxed"> <strong class="text-blue-400">Mobile-First</strong> e uma filosofia de design onde voce comeca criando para telas pequenas e depois adiciona complexidade para telas maiores. Isso garante que a experiencia mobile nao seja uma adaptacao, mas sim o ponto de partida. O CSS base e para mobile, e media queries adicionam estilos para telas maiores. </p> <p class="text-neutral-300 leading-relaxed"> Tailwind CSS e <strong class="text-white">mobile-first por padrao</strong>. Classes sem prefixo (<code class="text-blue-400">p-4</code>) aplicam em todas telas. Classes com prefixo (<code class="text-blue-400">md:p-6</code>) aplicam apenas a partir daquele breakpoint. Isso inverte a logica tradicional de "desktop primeiro". </p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"> <h4 class="font-semibold text-blue-400 mb-4">Box de Detalhamento</h4> <div class="grid md:grid-cols-2 gap-6"> <div> <h5 class="font-medium text-white mb-3">Mobile-First (Correto)</h5> <ul class="space-y-2 text-sm text-neutral-300"> <li class="flex items-start gap-2"> <span class="text-emerald-400">✓</span> <span>CSS base = mobile</span> </li> <li class="flex items-start gap-2"> <span class="text-emerald-400">✓</span> <span>Media queries adicionam para telas maiores</span> </li> <li class="flex items-start gap-2"> <span class="text-emerald-400">✓</span> <span>Prioriza conteudo essencial</span> </li> <li class="flex items-start gap-2"> <span class="text-emerald-400">✓</span> <span>Performance melhor em mobile</span> </li> <li class="flex items-start gap-2"> <span class="text-emerald-400">✓</span> <span><code class="text-blue-400">min-width</code> media queries</span> </li> </ul> </div> <div> <h5 class="font-medium text-white mb-3">Desktop-First (Evitar)</h5> <ul class="space-y-2 text-sm text-neutral-300"> <li class="flex items-start gap-2"> <span class="text-red-400">✗</span> <span>CSS base = desktop</span> </li> <li class="flex items-start gap-2"> <span class="text-red-400">✗</span> <span>Media queries removem para telas menores</span> </li> <li class="flex items-start gap-2"> <span class="text-red-400">✗</span> <span>Mobile recebe CSS desnecessario</span> </li> <li class="flex items-start gap-2"> <span class="text-red-400">✗</span> <span>Experiencia mobile e "adaptacao"</span> </li> <li class="flex items-start gap-2"> <span class="text-red-400">✗</span> <span><code class="text-red-400">max-width</code> media queries</span> </li> </ul> </div> </div> </div> <div class="bg-gradient-to-r from-blue-900/20 to-dark-800 rounded-xl border border-blue-500/30 p-6"> <h4 class="font-semibold text-blue-400 mb-4">Box de Dados</h4> <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center"> <div> <div class="text-3xl font-bold text-white">60%+</div> <div class="text-sm text-neutral-400">Trafego e mobile</div> </div> <div> <div class="text-3xl font-bold text-white">53%</div> <div class="text-sm text-neutral-400">Abandono se > 3s</div> </div> <div> <div class="text-3xl font-bold text-white">100%</div> <div class="text-sm text-neutral-400">Tailwind e mobile-first</div> </div> <div> <div class="text-3xl font-bold text-white">-40%</div> <div class="text-sm text-neutral-400">CSS desnecessario</div> </div> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 overflow-hidden"> <div class="bg-dark-700 px-4 py-2 border-b border-dark-600"> <span class="text-sm text-neutral-400">mobile-first.html</span> </div> <pre class="p-4 text-sm overflow-x-auto"><code class="text-green-400">&lt;!-- Mobile-First com Tailwind --&gt;
 &lt;div class="
   p-4          // Padding base (mobile)
   md:p-6       // Mais padding em tablet+
@@ -258,98 +82,7 @@
     gap: 1.5rem;
   }
 }
-&lt;/style&gt;</code></pre>
-        </div>
-
-        <!-- Dica Pratica -->
-        <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-6">
-          <h4 class="font-semibold text-emerald-400 mb-3">💡 Dica Pratica</h4>
-          <p class="text-neutral-300 text-sm">
-            Comece sempre testando em <strong class="text-white">320px de largura</strong> (iPhone SE). Se funcionar bem nessa tela, funcionara em qualquer dispositivo. Use o DevTools do Chrome em modo responsivo e va aumentando a largura gradualmente.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Topico 2: Breakpoints do Tailwind -->
-    <section class="mb-16">
-      <div class="flex items-start gap-4 mb-6">
-        <div class="w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-lg flex-shrink-0">2</div>
-        <div>
-          <h2 class="text-2xl font-bold flex items-center gap-2">
-            <span>📐</span> Breakpoints do Tailwind
-          </h2>
-          <p class="text-neutral-400 mt-1">Os cinco pontos de quebra padrao e quando usar cada um</p>
-        </div>
-      </div>
-
-      <div class="space-y-6">
-        <p class="text-neutral-300 leading-relaxed">
-          Tailwind define <strong class="text-blue-400">cinco breakpoints padrao</strong>: sm (640px), md (768px), lg (1024px), xl (1280px) e 2xl (1536px). Cada prefixo ativa estilos "a partir de" aquela largura. Voce pode customizar esses valores no tailwind.config.js se necessario.
-        </p>
-
-        <p class="text-neutral-300 leading-relaxed">
-          Para dashboards, os breakpoints mais usados sao <strong class="text-white">md (tablet) e lg (desktop)</strong>. O breakpoint sm raramente e necessario - se algo funciona em mobile (sem prefixo), geralmente funciona em sm tambem.
-        </p>
-
-        <!-- Tabela de Breakpoints -->
-        <div class="bg-dark-800 rounded-xl border border-dark-600 overflow-hidden">
-          <table class="w-full text-sm">
-            <thead class="bg-dark-700">
-              <tr>
-                <th class="px-4 py-3 text-left text-blue-400">Prefixo</th>
-                <th class="px-4 py-3 text-left text-blue-400">Min-Width</th>
-                <th class="px-4 py-3 text-left text-blue-400">Dispositivo</th>
-                <th class="px-4 py-3 text-left text-blue-400">Uso em Dashboard</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-dark-600">
-              <tr>
-                <td class="px-4 py-3 font-mono text-neutral-300">(sem)</td>
-                <td class="px-4 py-3 text-neutral-400">0px</td>
-                <td class="px-4 py-3 text-neutral-400">Mobile</td>
-                <td class="px-4 py-3 text-neutral-400">Base - sempre define</td>
-              </tr>
-              <tr>
-                <td class="px-4 py-3 font-mono text-neutral-300">sm:</td>
-                <td class="px-4 py-3 text-neutral-400">640px</td>
-                <td class="px-4 py-3 text-neutral-400">Mobile landscape</td>
-                <td class="px-4 py-3 text-neutral-400">Raramente usado</td>
-              </tr>
-              <tr class="bg-blue-500/5">
-                <td class="px-4 py-3 font-mono text-blue-400">md:</td>
-                <td class="px-4 py-3 text-white">768px</td>
-                <td class="px-4 py-3 text-white">Tablet</td>
-                <td class="px-4 py-3 text-white">Muito usado - sidebar visivel</td>
-              </tr>
-              <tr class="bg-blue-500/5">
-                <td class="px-4 py-3 font-mono text-blue-400">lg:</td>
-                <td class="px-4 py-3 text-white">1024px</td>
-                <td class="px-4 py-3 text-white">Desktop</td>
-                <td class="px-4 py-3 text-white">Muito usado - layout completo</td>
-              </tr>
-              <tr>
-                <td class="px-4 py-3 font-mono text-neutral-300">xl:</td>
-                <td class="px-4 py-3 text-neutral-400">1280px</td>
-                <td class="px-4 py-3 text-neutral-400">Desktop grande</td>
-                <td class="px-4 py-3 text-neutral-400">Mais colunas, detalhes extras</td>
-              </tr>
-              <tr>
-                <td class="px-4 py-3 font-mono text-neutral-300">2xl:</td>
-                <td class="px-4 py-3 text-neutral-400">1536px</td>
-                <td class="px-4 py-3 text-neutral-400">Ultrawide</td>
-                <td class="px-4 py-3 text-neutral-400">Max-width para legibilidade</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Codigo -->
-        <div class="bg-dark-800 rounded-xl border border-dark-600 overflow-hidden">
-          <div class="bg-dark-700 px-4 py-2 border-b border-dark-600">
-            <span class="text-sm text-neutral-400">breakpoints-praticos.html</span>
-          </div>
-          <pre class="p-4 text-sm overflow-x-auto"><code class="text-green-400">&lt;!-- Padroes comuns em dashboards --&gt;
+&lt;/style&gt;</code></pre> </div> <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-6"> <h4 class="font-semibold text-emerald-400 mb-3">💡 Dica Pratica</h4> <p class="text-neutral-300 text-sm"> Comece sempre testando em <strong class="text-white">320px de largura</strong> (iPhone SE). Se funcionar bem nessa tela, funcionara em qualquer dispositivo. Use o DevTools do Chrome em modo responsivo e va aumentando a largura gradualmente. </p> </div> </div> </section> <section class="mb-16"> <div class="flex items-start gap-4 mb-6"> <div class="w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-lg flex-shrink-0">2</div> <div> <h2 class="text-2xl font-bold flex items-center gap-2"> <span>📐</span> Breakpoints do Tailwind </h2> <p class="text-neutral-400 mt-1">Os cinco pontos de quebra padrao e quando usar cada um</p> </div> </div> <div class="space-y-6"> <p class="text-neutral-300 leading-relaxed"> Tailwind define <strong class="text-blue-400">cinco breakpoints padrao</strong>: sm (640px), md (768px), lg (1024px), xl (1280px) e 2xl (1536px). Cada prefixo ativa estilos "a partir de" aquela largura. Voce pode customizar esses valores no tailwind.config.js se necessario. </p> <p class="text-neutral-300 leading-relaxed"> Para dashboards, os breakpoints mais usados sao <strong class="text-white">md (tablet) e lg (desktop)</strong>. O breakpoint sm raramente e necessario - se algo funciona em mobile (sem prefixo), geralmente funciona em sm tambem. </p> <div class="bg-dark-800 rounded-xl border border-dark-600 overflow-hidden"> <table class="w-full text-sm"> <thead class="bg-dark-700"> <tr> <th class="px-4 py-3 text-left text-blue-400">Prefixo</th> <th class="px-4 py-3 text-left text-blue-400">Min-Width</th> <th class="px-4 py-3 text-left text-blue-400">Dispositivo</th> <th class="px-4 py-3 text-left text-blue-400">Uso em Dashboard</th> </tr> </thead> <tbody class="divide-y divide-dark-600"> <tr> <td class="px-4 py-3 font-mono text-neutral-300">(sem)</td> <td class="px-4 py-3 text-neutral-400">0px</td> <td class="px-4 py-3 text-neutral-400">Mobile</td> <td class="px-4 py-3 text-neutral-400">Base - sempre define</td> </tr> <tr> <td class="px-4 py-3 font-mono text-neutral-300">sm:</td> <td class="px-4 py-3 text-neutral-400">640px</td> <td class="px-4 py-3 text-neutral-400">Mobile landscape</td> <td class="px-4 py-3 text-neutral-400">Raramente usado</td> </tr> <tr class="bg-blue-500/5"> <td class="px-4 py-3 font-mono text-blue-400">md:</td> <td class="px-4 py-3 text-white">768px</td> <td class="px-4 py-3 text-white">Tablet</td> <td class="px-4 py-3 text-white">Muito usado - sidebar visivel</td> </tr> <tr class="bg-blue-500/5"> <td class="px-4 py-3 font-mono text-blue-400">lg:</td> <td class="px-4 py-3 text-white">1024px</td> <td class="px-4 py-3 text-white">Desktop</td> <td class="px-4 py-3 text-white">Muito usado - layout completo</td> </tr> <tr> <td class="px-4 py-3 font-mono text-neutral-300">xl:</td> <td class="px-4 py-3 text-neutral-400">1280px</td> <td class="px-4 py-3 text-neutral-400">Desktop grande</td> <td class="px-4 py-3 text-neutral-400">Mais colunas, detalhes extras</td> </tr> <tr> <td class="px-4 py-3 font-mono text-neutral-300">2xl:</td> <td class="px-4 py-3 text-neutral-400">1536px</td> <td class="px-4 py-3 text-neutral-400">Ultrawide</td> <td class="px-4 py-3 text-neutral-400">Max-width para legibilidade</td> </tr> </tbody> </table> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 overflow-hidden"> <div class="bg-dark-700 px-4 py-2 border-b border-dark-600"> <span class="text-sm text-neutral-400">breakpoints-praticos.html</span> </div> <pre class="p-4 text-sm overflow-x-auto"><code class="text-green-400">&lt;!-- Padroes comuns em dashboards --&gt;
 
 &lt;!-- Grid responsivo de cards --&gt;
 &lt;div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"&gt;
@@ -377,147 +110,7 @@
 &lt;!-- Elemento que some em mobile --&gt;
 &lt;span class="hidden sm:inline"&gt;
   Texto so visivel em telas maiores
-&lt;/span&gt;</code></pre>
-        </div>
-
-        <!-- Fazer vs Evitar -->
-        <div class="grid md:grid-cols-2 gap-4">
-          <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-5">
-            <h5 class="font-semibold text-emerald-400 mb-3">✓ Fazer</h5>
-            <ul class="space-y-2 text-sm text-neutral-300">
-              <li>• Usar md: e lg: como breakpoints principais</li>
-              <li>• Sempre definir estilo base (sem prefixo)</li>
-              <li>• Testar em cada breakpoint</li>
-              <li>• Usar hidden/block para mostrar/esconder</li>
-            </ul>
-          </div>
-          <div class="bg-red-900/20 border border-red-500/30 rounded-xl p-5">
-            <h5 class="font-semibold text-red-400 mb-3">✗ Evitar</h5>
-            <ul class="space-y-2 text-sm text-neutral-300">
-              <li>• Pular o estilo base e so usar prefixos</li>
-              <li>• Usar todos 5 breakpoints em tudo</li>
-              <li>• Definir valores arbitrarios sem justificativa</li>
-              <li>• Esquecer de testar entre breakpoints</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Topico 3: Tabelas Responsivas -->
-    <section class="mb-16">
-      <div class="flex items-start gap-4 mb-6">
-        <div class="w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-lg flex-shrink-0">3</div>
-        <div>
-          <h2 class="text-2xl font-bold flex items-center gap-2">
-            <span>📊</span> Tabelas Responsivas
-          </h2>
-          <p class="text-neutral-400 mt-1">Estrategias para exibir dados tabulares em telas pequenas</p>
-        </div>
-      </div>
-
-      <div class="space-y-6">
-        <p class="text-neutral-300 leading-relaxed">
-          Tabelas sao um dos maiores desafios de responsividade. Uma tabela de 10 colunas simplesmente nao cabe em 320px. Existem <strong class="text-blue-400">varias estrategias</strong>: scroll horizontal, esconder colunas menos importantes, transformar em cards, ou usar accordion para detalhes.
-        </p>
-
-        <p class="text-neutral-300 leading-relaxed">
-          A estrategia mais simples e eficaz e <strong class="text-white">scroll horizontal com container</strong>. Mantem a estrutura da tabela, usuario pode arrastar para ver mais colunas. Para dashboards, essa e geralmente a melhor opcao.
-        </p>
-
-        <!-- Box de Detalhamento -->
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-          <h4 class="font-semibold text-blue-400 mb-4">Box de Detalhamento</h4>
-          <div class="grid md:grid-cols-2 gap-6">
-            <div>
-              <h5 class="font-medium text-white mb-3">Estrategias para Tabelas</h5>
-              <ul class="space-y-2 text-sm text-neutral-300">
-                <li class="flex items-start gap-2">
-                  <span class="text-blue-400">1.</span>
-                  <span><strong>Scroll horizontal:</strong> overflow-x-auto no container</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-blue-400">2.</span>
-                  <span><strong>Esconder colunas:</strong> hidden md:table-cell</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-blue-400">3.</span>
-                  <span><strong>Card layout:</strong> Transforma linhas em cards empilhados</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-blue-400">4.</span>
-                  <span><strong>Accordion:</strong> Linha principal + detalhes expandiveis</span>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h5 class="font-medium text-white mb-3">Quando usar cada uma</h5>
-              <ul class="space-y-2 text-sm text-neutral-300">
-                <li class="flex items-start gap-2">
-                  <span class="text-emerald-400">▸</span>
-                  <span>Scroll: Muitas colunas, dados uniformes</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-emerald-400">▸</span>
-                  <span>Esconder: Colunas com prioridade clara</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-emerald-400">▸</span>
-                  <span>Cards: Poucos itens, muitos detalhes</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-emerald-400">▸</span>
-                  <span>Accordion: Lista + detalhes sob demanda</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Exemplo Visual -->
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-          <h4 class="font-semibold text-white mb-4">Exemplo: Tabela com Scroll Horizontal</h4>
-          <p class="text-sm text-neutral-400 mb-4">Arraste para os lados em telas pequenas:</p>
-          <div class="overflow-x-auto">
-            <table class="w-full min-w-[600px] text-sm">
-              <thead class="bg-dark-700">
-                <tr>
-                  <th class="px-4 py-3 text-left">ID</th>
-                  <th class="px-4 py-3 text-left">Cliente</th>
-                  <th class="px-4 py-3 text-left">Produto</th>
-                  <th class="px-4 py-3 text-left">Status</th>
-                  <th class="px-4 py-3 text-right">Valor</th>
-                  <th class="px-4 py-3 text-left">Data</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-dark-600">
-                <tr>
-                  <td class="px-4 py-3 font-mono text-neutral-400">#1234</td>
-                  <td class="px-4 py-3">Ana Silva</td>
-                  <td class="px-4 py-3">Dashboard Pro</td>
-                  <td class="px-4 py-3"><span class="px-2 py-1 bg-emerald-500/20 text-emerald-400 rounded text-xs">Pago</span></td>
-                  <td class="px-4 py-3 text-right">R$ 299</td>
-                  <td class="px-4 py-3 text-neutral-400">15/01/2024</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-3 font-mono text-neutral-400">#1235</td>
-                  <td class="px-4 py-3">Carlos Souza</td>
-                  <td class="px-4 py-3">Analytics Suite</td>
-                  <td class="px-4 py-3"><span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded text-xs">Pendente</span></td>
-                  <td class="px-4 py-3 text-right">R$ 499</td>
-                  <td class="px-4 py-3 text-neutral-400">14/01/2024</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Codigo -->
-        <div class="bg-dark-800 rounded-xl border border-dark-600 overflow-hidden">
-          <div class="bg-dark-700 px-4 py-2 border-b border-dark-600">
-            <span class="text-sm text-neutral-400">responsive-table.html</span>
-          </div>
-          <pre class="p-4 text-sm overflow-x-auto"><code class="text-green-400">&lt;!-- Estrategia 1: Scroll horizontal --&gt;
+&lt;/span&gt;</code></pre> </div> <div class="grid md:grid-cols-2 gap-4"> <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-5"> <h5 class="font-semibold text-emerald-400 mb-3">✓ Fazer</h5> <ul class="space-y-2 text-sm text-neutral-300"> <li>• Usar md: e lg: como breakpoints principais</li> <li>• Sempre definir estilo base (sem prefixo)</li> <li>• Testar em cada breakpoint</li> <li>• Usar hidden/block para mostrar/esconder</li> </ul> </div> <div class="bg-red-900/20 border border-red-500/30 rounded-xl p-5"> <h5 class="font-semibold text-red-400 mb-3">✗ Evitar</h5> <ul class="space-y-2 text-sm text-neutral-300"> <li>• Pular o estilo base e so usar prefixos</li> <li>• Usar todos 5 breakpoints em tudo</li> <li>• Definir valores arbitrarios sem justificativa</li> <li>• Esquecer de testar entre breakpoints</li> </ul> </div> </div> </div> </section> <section class="mb-16"> <div class="flex items-start gap-4 mb-6"> <div class="w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-lg flex-shrink-0">3</div> <div> <h2 class="text-2xl font-bold flex items-center gap-2"> <span>📊</span> Tabelas Responsivas </h2> <p class="text-neutral-400 mt-1">Estrategias para exibir dados tabulares em telas pequenas</p> </div> </div> <div class="space-y-6"> <p class="text-neutral-300 leading-relaxed"> Tabelas sao um dos maiores desafios de responsividade. Uma tabela de 10 colunas simplesmente nao cabe em 320px. Existem <strong class="text-blue-400">varias estrategias</strong>: scroll horizontal, esconder colunas menos importantes, transformar em cards, ou usar accordion para detalhes. </p> <p class="text-neutral-300 leading-relaxed"> A estrategia mais simples e eficaz e <strong class="text-white">scroll horizontal com container</strong>. Mantem a estrutura da tabela, usuario pode arrastar para ver mais colunas. Para dashboards, essa e geralmente a melhor opcao. </p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"> <h4 class="font-semibold text-blue-400 mb-4">Box de Detalhamento</h4> <div class="grid md:grid-cols-2 gap-6"> <div> <h5 class="font-medium text-white mb-3">Estrategias para Tabelas</h5> <ul class="space-y-2 text-sm text-neutral-300"> <li class="flex items-start gap-2"> <span class="text-blue-400">1.</span> <span><strong>Scroll horizontal:</strong> overflow-x-auto no container</span> </li> <li class="flex items-start gap-2"> <span class="text-blue-400">2.</span> <span><strong>Esconder colunas:</strong> hidden md:table-cell</span> </li> <li class="flex items-start gap-2"> <span class="text-blue-400">3.</span> <span><strong>Card layout:</strong> Transforma linhas em cards empilhados</span> </li> <li class="flex items-start gap-2"> <span class="text-blue-400">4.</span> <span><strong>Accordion:</strong> Linha principal + detalhes expandiveis</span> </li> </ul> </div> <div> <h5 class="font-medium text-white mb-3">Quando usar cada uma</h5> <ul class="space-y-2 text-sm text-neutral-300"> <li class="flex items-start gap-2"> <span class="text-emerald-400">▸</span> <span>Scroll: Muitas colunas, dados uniformes</span> </li> <li class="flex items-start gap-2"> <span class="text-emerald-400">▸</span> <span>Esconder: Colunas com prioridade clara</span> </li> <li class="flex items-start gap-2"> <span class="text-emerald-400">▸</span> <span>Cards: Poucos itens, muitos detalhes</span> </li> <li class="flex items-start gap-2"> <span class="text-emerald-400">▸</span> <span>Accordion: Lista + detalhes sob demanda</span> </li> </ul> </div> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"> <h4 class="font-semibold text-white mb-4">Exemplo: Tabela com Scroll Horizontal</h4> <p class="text-sm text-neutral-400 mb-4">Arraste para os lados em telas pequenas:</p> <div class="overflow-x-auto"> <table class="w-full min-w-[600px] text-sm"> <thead class="bg-dark-700"> <tr> <th class="px-4 py-3 text-left">ID</th> <th class="px-4 py-3 text-left">Cliente</th> <th class="px-4 py-3 text-left">Produto</th> <th class="px-4 py-3 text-left">Status</th> <th class="px-4 py-3 text-right">Valor</th> <th class="px-4 py-3 text-left">Data</th> </tr> </thead> <tbody class="divide-y divide-dark-600"> <tr> <td class="px-4 py-3 font-mono text-neutral-400">#1234</td> <td class="px-4 py-3">Ana Silva</td> <td class="px-4 py-3">Dashboard Pro</td> <td class="px-4 py-3"><span class="px-2 py-1 bg-emerald-500/20 text-emerald-400 rounded text-xs">Pago</span></td> <td class="px-4 py-3 text-right">R$ 299</td> <td class="px-4 py-3 text-neutral-400">15/01/2024</td> </tr> <tr> <td class="px-4 py-3 font-mono text-neutral-400">#1235</td> <td class="px-4 py-3">Carlos Souza</td> <td class="px-4 py-3">Analytics Suite</td> <td class="px-4 py-3"><span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded text-xs">Pendente</span></td> <td class="px-4 py-3 text-right">R$ 499</td> <td class="px-4 py-3 text-neutral-400">14/01/2024</td> </tr> </tbody> </table> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 overflow-hidden"> <div class="bg-dark-700 px-4 py-2 border-b border-dark-600"> <span class="text-sm text-neutral-400">responsive-table.html</span> </div> <pre class="p-4 text-sm overflow-x-auto"><code class="text-green-400">&lt;!-- Estrategia 1: Scroll horizontal --&gt;
 &lt;div class="overflow-x-auto"&gt;
   &lt;table class="w-full min-w-[600px]"&gt;
     ...
@@ -557,95 +150,7 @@
 &lt;!-- Tabela so em desktop --&gt;
 &lt;table class="hidden md:table w-full"&gt;
   ...
-&lt;/table&gt;</code></pre>
-        </div>
-
-        <!-- Dica Pratica -->
-        <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-6">
-          <h4 class="font-semibold text-emerald-400 mb-3">💡 Dica Pratica</h4>
-          <p class="text-neutral-300 text-sm">
-            Adicione uma <strong class="text-white">sombra de fade</strong> nas bordas da tabela com scroll para indicar que ha mais conteudo. Use <code class="text-emerald-400">background: linear-gradient(90deg, transparent, black)</code> posicionado com pointer-events: none.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Topico 4: Navegacao Responsiva -->
-    <section class="mb-16">
-      <div class="flex items-start gap-4 mb-6">
-        <div class="w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-lg flex-shrink-0">4</div>
-        <div>
-          <h2 class="text-2xl font-bold flex items-center gap-2">
-            <span>☰</span> Navegacao Responsiva
-          </h2>
-          <p class="text-neutral-400 mt-1">Sidebar, hamburguer menu e navegacao mobile</p>
-        </div>
-      </div>
-
-      <div class="space-y-6">
-        <p class="text-neutral-300 leading-relaxed">
-          Em dashboards, a sidebar normalmente <strong class="text-blue-400">desaparece em mobile</strong> e e substituida por um menu hamburguer. Ao clicar no icone, a sidebar desliza da esquerda como um drawer. O header geralmente permanece visivel com logo e acoes essenciais.
-        </p>
-
-        <p class="text-neutral-300 leading-relaxed">
-          A transicao entre os modos deve ser suave. Use <strong class="text-white">transforms e transitions</strong> para animar a entrada/saida do drawer. Um overlay escuro atras do drawer ajuda o usuario a entender que pode clicar fora para fechar.
-        </p>
-
-        <!-- Box de Detalhamento -->
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-          <h4 class="font-semibold text-blue-400 mb-4">Box de Detalhamento</h4>
-          <div class="grid md:grid-cols-2 gap-6">
-            <div>
-              <h5 class="font-medium text-white mb-3">Componentes do Menu Mobile</h5>
-              <ul class="space-y-2 text-sm text-neutral-300">
-                <li class="flex items-start gap-2">
-                  <span class="text-blue-400">1.</span>
-                  <span><strong>Hamburguer:</strong> Botao com 3 linhas (☰)</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-blue-400">2.</span>
-                  <span><strong>Drawer:</strong> Sidebar que desliza da esquerda</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-blue-400">3.</span>
-                  <span><strong>Overlay:</strong> Fundo escuro clicavel</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-blue-400">4.</span>
-                  <span><strong>Close button:</strong> X dentro do drawer</span>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h5 class="font-medium text-white mb-3">Comportamentos</h5>
-              <ul class="space-y-2 text-sm text-neutral-300">
-                <li class="flex items-start gap-2">
-                  <span class="text-emerald-400">▸</span>
-                  <span>ESC fecha o menu</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-emerald-400">▸</span>
-                  <span>Clicar no overlay fecha</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-emerald-400">▸</span>
-                  <span>Scroll do body bloqueado quando aberto</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-emerald-400">▸</span>
-                  <span>Focus trap dentro do drawer</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Codigo -->
-        <div class="bg-dark-800 rounded-xl border border-dark-600 overflow-hidden">
-          <div class="bg-dark-700 px-4 py-2 border-b border-dark-600">
-            <span class="text-sm text-neutral-400">mobile-nav.html</span>
-          </div>
-          <pre class="p-4 text-sm overflow-x-auto"><code class="text-green-400">&lt;!-- Header com hamburguer --&gt;
+&lt;/table&gt;</code></pre> </div> <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-6"> <h4 class="font-semibold text-emerald-400 mb-3">💡 Dica Pratica</h4> <p class="text-neutral-300 text-sm"> Adicione uma <strong class="text-white">sombra de fade</strong> nas bordas da tabela com scroll para indicar que ha mais conteudo. Use <code class="text-emerald-400">background: linear-gradient(90deg, transparent, black)</code> posicionado com pointer-events: none. </p> </div> </div> </section> <section class="mb-16"> <div class="flex items-start gap-4 mb-6"> <div class="w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-lg flex-shrink-0">4</div> <div> <h2 class="text-2xl font-bold flex items-center gap-2"> <span>☰</span> Navegacao Responsiva </h2> <p class="text-neutral-400 mt-1">Sidebar, hamburguer menu e navegacao mobile</p> </div> </div> <div class="space-y-6"> <p class="text-neutral-300 leading-relaxed"> Em dashboards, a sidebar normalmente <strong class="text-blue-400">desaparece em mobile</strong> e e substituida por um menu hamburguer. Ao clicar no icone, a sidebar desliza da esquerda como um drawer. O header geralmente permanece visivel com logo e acoes essenciais. </p> <p class="text-neutral-300 leading-relaxed"> A transicao entre os modos deve ser suave. Use <strong class="text-white">transforms e transitions</strong> para animar a entrada/saida do drawer. Um overlay escuro atras do drawer ajuda o usuario a entender que pode clicar fora para fechar. </p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"> <h4 class="font-semibold text-blue-400 mb-4">Box de Detalhamento</h4> <div class="grid md:grid-cols-2 gap-6"> <div> <h5 class="font-medium text-white mb-3">Componentes do Menu Mobile</h5> <ul class="space-y-2 text-sm text-neutral-300"> <li class="flex items-start gap-2"> <span class="text-blue-400">1.</span> <span><strong>Hamburguer:</strong> Botao com 3 linhas (☰)</span> </li> <li class="flex items-start gap-2"> <span class="text-blue-400">2.</span> <span><strong>Drawer:</strong> Sidebar que desliza da esquerda</span> </li> <li class="flex items-start gap-2"> <span class="text-blue-400">3.</span> <span><strong>Overlay:</strong> Fundo escuro clicavel</span> </li> <li class="flex items-start gap-2"> <span class="text-blue-400">4.</span> <span><strong>Close button:</strong> X dentro do drawer</span> </li> </ul> </div> <div> <h5 class="font-medium text-white mb-3">Comportamentos</h5> <ul class="space-y-2 text-sm text-neutral-300"> <li class="flex items-start gap-2"> <span class="text-emerald-400">▸</span> <span>ESC fecha o menu</span> </li> <li class="flex items-start gap-2"> <span class="text-emerald-400">▸</span> <span>Clicar no overlay fecha</span> </li> <li class="flex items-start gap-2"> <span class="text-emerald-400">▸</span> <span>Scroll do body bloqueado quando aberto</span> </li> <li class="flex items-start gap-2"> <span class="text-emerald-400">▸</span> <span>Focus trap dentro do drawer</span> </li> </ul> </div> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 overflow-hidden"> <div class="bg-dark-700 px-4 py-2 border-b border-dark-600"> <span class="text-sm text-neutral-400">mobile-nav.html</span> </div> <pre class="p-4 text-sm overflow-x-auto"><code class="text-green-400">&lt;!-- Header com hamburguer --&gt;
 &lt;header class="sticky top-0 z-50 bg-dark-900 border-b"&gt;
   &lt;div class="flex items-center justify-between h-14 px-4"&gt;
 
@@ -700,106 +205,7 @@ function toggleMenu() {
   overlay.classList.toggle('hidden');
   document.body.classList.toggle('overflow-hidden');
 }
-&lt;/script&gt;</code></pre>
-        </div>
-
-        <!-- Box de Dados -->
-        <div class="bg-gradient-to-r from-blue-900/20 to-dark-800 rounded-xl border border-blue-500/30 p-6">
-          <h4 class="font-semibold text-blue-400 mb-4">Box de Dados</h4>
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-            <div>
-              <div class="text-3xl font-bold text-white">44px</div>
-              <div class="text-sm text-neutral-400">Min tap target</div>
-            </div>
-            <div>
-              <div class="text-3xl font-bold text-white">280px</div>
-              <div class="text-sm text-neutral-400">Largura ideal drawer</div>
-            </div>
-            <div>
-              <div class="text-3xl font-bold text-white">300ms</div>
-              <div class="text-sm text-neutral-400">Duracao transicao</div>
-            </div>
-            <div>
-              <div class="text-3xl font-bold text-white">50%</div>
-              <div class="text-sm text-neutral-400">Opacidade overlay</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Topico 5: UI Touch-Friendly -->
-    <section class="mb-16">
-      <div class="flex items-start gap-4 mb-6">
-        <div class="w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-lg flex-shrink-0">5</div>
-        <div>
-          <h2 class="text-2xl font-bold flex items-center gap-2">
-            <span>👆</span> UI Touch-Friendly
-          </h2>
-          <p class="text-neutral-400 mt-1">Projetando para dedos, nao apenas cursores</p>
-        </div>
-      </div>
-
-      <div class="space-y-6">
-        <p class="text-neutral-300 leading-relaxed">
-          Interfaces touch precisam de <strong class="text-blue-400">alvos de toque maiores</strong> (minimo 44x44px segundo Apple, 48x48dp segundo Google). Dedos sao menos precisos que cursores. Espacamento entre elementos clicaveis deve evitar toques acidentais.
-        </p>
-
-        <p class="text-neutral-300 leading-relaxed">
-          Alem do tamanho, considere <strong class="text-white">gestos touch</strong>: swipe para excluir, pull-to-refresh, pinch-to-zoom. Em dashboards mobile, swipe lateral pode navegar entre abas ou cards. Feedback visual (ripple, highlight) confirma o toque.
-        </p>
-
-        <!-- Box de Detalhamento -->
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-          <h4 class="font-semibold text-blue-400 mb-4">Box de Detalhamento</h4>
-          <div class="grid md:grid-cols-2 gap-6">
-            <div>
-              <h5 class="font-medium text-white mb-3">Tamanhos Minimos</h5>
-              <div class="space-y-3">
-                <div class="flex items-center gap-4">
-                  <div class="w-11 h-11 bg-blue-500/30 rounded flex items-center justify-center text-xs">44px</div>
-                  <span class="text-sm text-neutral-300">Apple HIG - minimo</span>
-                </div>
-                <div class="flex items-center gap-4">
-                  <div class="w-12 h-12 bg-emerald-500/30 rounded flex items-center justify-center text-xs">48dp</div>
-                  <span class="text-sm text-neutral-300">Material Design - recomendado</span>
-                </div>
-                <div class="flex items-center gap-4">
-                  <div class="w-8 h-8 bg-red-500/30 rounded flex items-center justify-center text-xs">32px</div>
-                  <span class="text-sm text-red-400">Muito pequeno!</span>
-                </div>
-              </div>
-            </div>
-            <div>
-              <h5 class="font-medium text-white mb-3">Gestos Comuns</h5>
-              <ul class="space-y-2 text-sm text-neutral-300">
-                <li class="flex items-start gap-2">
-                  <span class="text-blue-400">←→</span>
-                  <span>Swipe: Excluir, arquivar, navegar</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-blue-400">↓</span>
-                  <span>Pull-down: Atualizar dados</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-blue-400">⟷</span>
-                  <span>Pinch: Zoom em graficos</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-blue-400">⊕</span>
-                  <span>Long press: Menu contextual</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Codigo -->
-        <div class="bg-dark-800 rounded-xl border border-dark-600 overflow-hidden">
-          <div class="bg-dark-700 px-4 py-2 border-b border-dark-600">
-            <span class="text-sm text-neutral-400">touch-friendly.html</span>
-          </div>
-          <pre class="p-4 text-sm overflow-x-auto"><code class="text-green-400">&lt;!-- Botao touch-friendly --&gt;
+&lt;/script&gt;</code></pre> </div> <div class="bg-gradient-to-r from-blue-900/20 to-dark-800 rounded-xl border border-blue-500/30 p-6"> <h4 class="font-semibold text-blue-400 mb-4">Box de Dados</h4> <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center"> <div> <div class="text-3xl font-bold text-white">44px</div> <div class="text-sm text-neutral-400">Min tap target</div> </div> <div> <div class="text-3xl font-bold text-white">280px</div> <div class="text-sm text-neutral-400">Largura ideal drawer</div> </div> <div> <div class="text-3xl font-bold text-white">300ms</div> <div class="text-sm text-neutral-400">Duracao transicao</div> </div> <div> <div class="text-3xl font-bold text-white">50%</div> <div class="text-sm text-neutral-400">Opacidade overlay</div> </div> </div> </div> </div> </section> <section class="mb-16"> <div class="flex items-start gap-4 mb-6"> <div class="w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-lg flex-shrink-0">5</div> <div> <h2 class="text-2xl font-bold flex items-center gap-2"> <span>👆</span> UI Touch-Friendly </h2> <p class="text-neutral-400 mt-1">Projetando para dedos, nao apenas cursores</p> </div> </div> <div class="space-y-6"> <p class="text-neutral-300 leading-relaxed"> Interfaces touch precisam de <strong class="text-blue-400">alvos de toque maiores</strong> (minimo 44x44px segundo Apple, 48x48dp segundo Google). Dedos sao menos precisos que cursores. Espacamento entre elementos clicaveis deve evitar toques acidentais. </p> <p class="text-neutral-300 leading-relaxed"> Alem do tamanho, considere <strong class="text-white">gestos touch</strong>: swipe para excluir, pull-to-refresh, pinch-to-zoom. Em dashboards mobile, swipe lateral pode navegar entre abas ou cards. Feedback visual (ripple, highlight) confirma o toque. </p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"> <h4 class="font-semibold text-blue-400 mb-4">Box de Detalhamento</h4> <div class="grid md:grid-cols-2 gap-6"> <div> <h5 class="font-medium text-white mb-3">Tamanhos Minimos</h5> <div class="space-y-3"> <div class="flex items-center gap-4"> <div class="w-11 h-11 bg-blue-500/30 rounded flex items-center justify-center text-xs">44px</div> <span class="text-sm text-neutral-300">Apple HIG - minimo</span> </div> <div class="flex items-center gap-4"> <div class="w-12 h-12 bg-emerald-500/30 rounded flex items-center justify-center text-xs">48dp</div> <span class="text-sm text-neutral-300">Material Design - recomendado</span> </div> <div class="flex items-center gap-4"> <div class="w-8 h-8 bg-red-500/30 rounded flex items-center justify-center text-xs">32px</div> <span class="text-sm text-red-400">Muito pequeno!</span> </div> </div> </div> <div> <h5 class="font-medium text-white mb-3">Gestos Comuns</h5> <ul class="space-y-2 text-sm text-neutral-300"> <li class="flex items-start gap-2"> <span class="text-blue-400">←→</span> <span>Swipe: Excluir, arquivar, navegar</span> </li> <li class="flex items-start gap-2"> <span class="text-blue-400">↓</span> <span>Pull-down: Atualizar dados</span> </li> <li class="flex items-start gap-2"> <span class="text-blue-400">⟷</span> <span>Pinch: Zoom em graficos</span> </li> <li class="flex items-start gap-2"> <span class="text-blue-400">⊕</span> <span>Long press: Menu contextual</span> </li> </ul> </div> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 overflow-hidden"> <div class="bg-dark-700 px-4 py-2 border-b border-dark-600"> <span class="text-sm text-neutral-400">touch-friendly.html</span> </div> <pre class="p-4 text-sm overflow-x-auto"><code class="text-green-400">&lt;!-- Botao touch-friendly --&gt;
 &lt;button class="
   min-h-[44px]     // Altura minima Apple
   min-w-[44px]     // Largura minima
@@ -836,243 +242,7 @@ function toggleMenu() {
 * {
   touch-action: manipulation;
 }
-&lt;/style&gt;</code></pre>
-        </div>
-
-        <!-- Fazer vs Evitar -->
-        <div class="grid md:grid-cols-2 gap-4">
-          <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-5">
-            <h5 class="font-semibold text-emerald-400 mb-3">✓ Fazer</h5>
-            <ul class="space-y-2 text-sm text-neutral-300">
-              <li>• Botoes de pelo menos 44x44px</li>
-              <li>• Espaco entre elementos clicaveis</li>
-              <li>• Feedback visual ao tocar (active states)</li>
-              <li>• Acoes destrutivas com confirmacao</li>
-            </ul>
-          </div>
-          <div class="bg-red-900/20 border border-red-500/30 rounded-xl p-5">
-            <h5 class="font-semibold text-red-400 mb-3">✗ Evitar</h5>
-            <ul class="space-y-2 text-sm text-neutral-300">
-              <li>• Links muito pequenos ou proximos</li>
-              <li>• Hover-only interactions em mobile</li>
-              <li>• Gestos complexos sem alternativa</li>
-              <li>• Formularios com teclado cobrindo inputs</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Topico 6: Testando Responsividade -->
-    <section class="mb-16">
-      <div class="flex items-start gap-4 mb-6">
-        <div class="w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-lg flex-shrink-0">6</div>
-        <div>
-          <h2 class="text-2xl font-bold flex items-center gap-2">
-            <span>🧪</span> Testando Responsividade
-          </h2>
-          <p class="text-neutral-400 mt-1">Ferramentas e tecnicas para garantir que funciona em todos dispositivos</p>
-        </div>
-      </div>
-
-      <div class="space-y-6">
-        <p class="text-neutral-300 leading-relaxed">
-          <strong class="text-blue-400">DevTools do navegador</strong> e sua principal ferramenta. Chrome, Firefox e Safari tem modos de emulacao responsiva. Mas emuladores nao substituem teste em dispositivos reais - touch, performance e renderizacao podem variar.
-        </p>
-
-        <p class="text-neutral-300 leading-relaxed">
-          Estabeleca um <strong class="text-white">conjunto de dispositivos de teste</strong>: um iPhone (Safari iOS), um Android mid-range (Chrome), e um tablet. Teste em conexoes lentas (3G) para verificar performance. BrowserStack e LambdaTest oferecem dispositivos virtuais na nuvem.
-        </p>
-
-        <!-- Box de Detalhamento -->
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-          <h4 class="font-semibold text-blue-400 mb-4">Box de Detalhamento</h4>
-          <div class="grid md:grid-cols-2 gap-6">
-            <div>
-              <h5 class="font-medium text-white mb-3">Ferramentas de Teste</h5>
-              <ul class="space-y-2 text-sm text-neutral-300">
-                <li class="flex items-start gap-2">
-                  <span class="text-blue-400">•</span>
-                  <span><strong>Chrome DevTools:</strong> Cmd+Shift+M para modo responsivo</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-blue-400">•</span>
-                  <span><strong>Responsively:</strong> App que mostra multiplos devices</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-blue-400">•</span>
-                  <span><strong>BrowserStack:</strong> Dispositivos reais na nuvem</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-blue-400">•</span>
-                  <span><strong>Lighthouse:</strong> Audit de mobile-friendliness</span>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h5 class="font-medium text-white mb-3">Larguras para Testar</h5>
-              <ul class="space-y-2 text-sm text-neutral-300">
-                <li class="flex items-start gap-2">
-                  <span class="text-blue-400">320px:</span>
-                  <span>iPhone SE - menor comum</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-blue-400">375px:</span>
-                  <span>iPhone 12/13/14</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-blue-400">768px:</span>
-                  <span>iPad portrait</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-blue-400">1024px:</span>
-                  <span>iPad landscape / laptops</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="text-blue-400">1440px:</span>
-                  <span>Desktop padrao</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Box de Dados -->
-        <div class="bg-gradient-to-r from-blue-900/20 to-dark-800 rounded-xl border border-blue-500/30 p-6">
-          <h4 class="font-semibold text-blue-400 mb-4">Box de Dados</h4>
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-            <div>
-              <div class="text-3xl font-bold text-white">320px</div>
-              <div class="text-sm text-neutral-400">Largura minima</div>
-            </div>
-            <div>
-              <div class="text-3xl font-bold text-white">5</div>
-              <div class="text-sm text-neutral-400">Breakpoints padrao</div>
-            </div>
-            <div>
-              <div class="text-3xl font-bold text-white">3G</div>
-              <div class="text-sm text-neutral-400">Testar conexao lenta</div>
-            </div>
-            <div>
-              <div class="text-3xl font-bold text-white">2-3</div>
-              <div class="text-sm text-neutral-400">Devices reais minimos</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Checklist de Teste -->
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-          <h4 class="font-semibold text-white mb-4">Checklist de Teste Responsivo</h4>
-          <div class="grid md:grid-cols-2 gap-4">
-            <div class="space-y-2">
-              <label class="flex items-center gap-2 text-sm text-neutral-300">
-                <input type="checkbox" class="rounded bg-dark-700 border-dark-500">
-                <span>Funciona em 320px de largura</span>
-              </label>
-              <label class="flex items-center gap-2 text-sm text-neutral-300">
-                <input type="checkbox" class="rounded bg-dark-700 border-dark-500">
-                <span>Sem scroll horizontal indesejado</span>
-              </label>
-              <label class="flex items-center gap-2 text-sm text-neutral-300">
-                <input type="checkbox" class="rounded bg-dark-700 border-dark-500">
-                <span>Texto legivel sem zoom</span>
-              </label>
-              <label class="flex items-center gap-2 text-sm text-neutral-300">
-                <input type="checkbox" class="rounded bg-dark-700 border-dark-500">
-                <span>Botoes com tamanho adequado para touch</span>
-              </label>
-            </div>
-            <div class="space-y-2">
-              <label class="flex items-center gap-2 text-sm text-neutral-300">
-                <input type="checkbox" class="rounded bg-dark-700 border-dark-500">
-                <span>Menu mobile funciona corretamente</span>
-              </label>
-              <label class="flex items-center gap-2 text-sm text-neutral-300">
-                <input type="checkbox" class="rounded bg-dark-700 border-dark-500">
-                <span>Tabelas tem scroll ou adaptacao</span>
-              </label>
-              <label class="flex items-center gap-2 text-sm text-neutral-300">
-                <input type="checkbox" class="rounded bg-dark-700 border-dark-500">
-                <span>Imagens responsivas (max-width: 100%)</span>
-              </label>
-              <label class="flex items-center gap-2 text-sm text-neutral-300">
-                <input type="checkbox" class="rounded bg-dark-700 border-dark-500">
-                <span>Performance OK em 3G</span>
-              </label>
-            </div>
-          </div>
-        </div>
-
-        <!-- Dica Pratica -->
-        <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-6">
-          <h4 class="font-semibold text-emerald-400 mb-3">💡 Dica Pratica</h4>
-          <p class="text-neutral-300 text-sm">
-            No Chrome DevTools, ative <strong class="text-white">"Show media queries"</strong> na barra de ferramentas responsiva. Isso mostra barras coloridas indicando onde cada breakpoint comeca, facilitando identificar problemas de transicao.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Resumo -->
-    <section class="mb-12 bg-dark-800 rounded-xl border border-dark-600 p-6">
-      <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
-        <span>📋</span> Resumo do Modulo
-      </h2>
-      <div class="grid md:grid-cols-2 gap-4">
-        <div class="space-y-3">
-          <label class="flex items-start gap-3 text-neutral-300">
-            <input type="checkbox" class="mt-1 rounded bg-dark-700 border-dark-500 text-blue-500">
-            <span>Aplicar filosofia mobile-first em todo CSS</span>
-          </label>
-          <label class="flex items-start gap-3 text-neutral-300">
-            <input type="checkbox" class="mt-1 rounded bg-dark-700 border-dark-500 text-blue-500">
-            <span>Dominar breakpoints md: e lg: do Tailwind</span>
-          </label>
-          <label class="flex items-start gap-3 text-neutral-300">
-            <input type="checkbox" class="mt-1 rounded bg-dark-700 border-dark-500 text-blue-500">
-            <span>Implementar tabelas responsivas com scroll</span>
-          </label>
-        </div>
-        <div class="space-y-3">
-          <label class="flex items-start gap-3 text-neutral-300">
-            <input type="checkbox" class="mt-1 rounded bg-dark-700 border-dark-500 text-blue-500">
-            <span>Criar menu mobile com drawer e overlay</span>
-          </label>
-          <label class="flex items-start gap-3 text-neutral-300">
-            <input type="checkbox" class="mt-1 rounded bg-dark-700 border-dark-500 text-blue-500">
-            <span>Garantir alvos de toque de 44px+</span>
-          </label>
-          <label class="flex items-start gap-3 text-neutral-300">
-            <input type="checkbox" class="mt-1 rounded bg-dark-700 border-dark-500 text-blue-500">
-            <span>Testar em multiplos dispositivos e conexoes</span>
-          </label>
-        </div>
-      </div>
-    </section>
-
-    <!-- Navigation -->
-    <div class="flex justify-between items-center pt-8 border-t border-dark-600">
-      <a href="modulo-2-5.html" class="text-blue-400 hover:text-blue-300 flex items-center gap-2">
-        <span>←</span> Layouts e Grid Systems
-      </a>
-      <a href="modulo-2-7.html" class="px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors flex items-center gap-2">
-        Animacoes e Transicoes <span>→</span>
-      </a>
-    </div>
-
-  </main>
-
-  <footer class="border-t border-dark-600 py-8 mt-12">
-    <div class="max-w-4xl mx-auto px-4 text-center text-neutral-500 text-sm">
-      <p>Dashboard Mastery - Responsividade</p>
-      <p class="mt-2">
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">ARCKHÉ AI</a>
-      </p>
-    </div>
-  </footer>
-
-  <script>
-    const themeToggle = document.getElementById('theme-toggle');
+&lt;/style&gt;</code></pre> </div> <div class="grid md:grid-cols-2 gap-4"> <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-5"> <h5 class="font-semibold text-emerald-400 mb-3">✓ Fazer</h5> <ul class="space-y-2 text-sm text-neutral-300"> <li>• Botoes de pelo menos 44x44px</li> <li>• Espaco entre elementos clicaveis</li> <li>• Feedback visual ao tocar (active states)</li> <li>• Acoes destrutivas com confirmacao</li> </ul> </div> <div class="bg-red-900/20 border border-red-500/30 rounded-xl p-5"> <h5 class="font-semibold text-red-400 mb-3">✗ Evitar</h5> <ul class="space-y-2 text-sm text-neutral-300"> <li>• Links muito pequenos ou proximos</li> <li>• Hover-only interactions em mobile</li> <li>• Gestos complexos sem alternativa</li> <li>• Formularios com teclado cobrindo inputs</li> </ul> </div> </div> </div> </section> <section class="mb-16"> <div class="flex items-start gap-4 mb-6"> <div class="w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-lg flex-shrink-0">6</div> <div> <h2 class="text-2xl font-bold flex items-center gap-2"> <span>🧪</span> Testando Responsividade </h2> <p class="text-neutral-400 mt-1">Ferramentas e tecnicas para garantir que funciona em todos dispositivos</p> </div> </div> <div class="space-y-6"> <p class="text-neutral-300 leading-relaxed"> <strong class="text-blue-400">DevTools do navegador</strong> e sua principal ferramenta. Chrome, Firefox e Safari tem modos de emulacao responsiva. Mas emuladores nao substituem teste em dispositivos reais - touch, performance e renderizacao podem variar. </p> <p class="text-neutral-300 leading-relaxed"> Estabeleca um <strong class="text-white">conjunto de dispositivos de teste</strong>: um iPhone (Safari iOS), um Android mid-range (Chrome), e um tablet. Teste em conexoes lentas (3G) para verificar performance. BrowserStack e LambdaTest oferecem dispositivos virtuais na nuvem. </p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"> <h4 class="font-semibold text-blue-400 mb-4">Box de Detalhamento</h4> <div class="grid md:grid-cols-2 gap-6"> <div> <h5 class="font-medium text-white mb-3">Ferramentas de Teste</h5> <ul class="space-y-2 text-sm text-neutral-300"> <li class="flex items-start gap-2"> <span class="text-blue-400">•</span> <span><strong>Chrome DevTools:</strong> Cmd+Shift+M para modo responsivo</span> </li> <li class="flex items-start gap-2"> <span class="text-blue-400">•</span> <span><strong>Responsively:</strong> App que mostra multiplos devices</span> </li> <li class="flex items-start gap-2"> <span class="text-blue-400">•</span> <span><strong>BrowserStack:</strong> Dispositivos reais na nuvem</span> </li> <li class="flex items-start gap-2"> <span class="text-blue-400">•</span> <span><strong>Lighthouse:</strong> Audit de mobile-friendliness</span> </li> </ul> </div> <div> <h5 class="font-medium text-white mb-3">Larguras para Testar</h5> <ul class="space-y-2 text-sm text-neutral-300"> <li class="flex items-start gap-2"> <span class="text-blue-400">320px:</span> <span>iPhone SE - menor comum</span> </li> <li class="flex items-start gap-2"> <span class="text-blue-400">375px:</span> <span>iPhone 12/13/14</span> </li> <li class="flex items-start gap-2"> <span class="text-blue-400">768px:</span> <span>iPad portrait</span> </li> <li class="flex items-start gap-2"> <span class="text-blue-400">1024px:</span> <span>iPad landscape / laptops</span> </li> <li class="flex items-start gap-2"> <span class="text-blue-400">1440px:</span> <span>Desktop padrao</span> </li> </ul> </div> </div> </div> <div class="bg-gradient-to-r from-blue-900/20 to-dark-800 rounded-xl border border-blue-500/30 p-6"> <h4 class="font-semibold text-blue-400 mb-4">Box de Dados</h4> <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center"> <div> <div class="text-3xl font-bold text-white">320px</div> <div class="text-sm text-neutral-400">Largura minima</div> </div> <div> <div class="text-3xl font-bold text-white">5</div> <div class="text-sm text-neutral-400">Breakpoints padrao</div> </div> <div> <div class="text-3xl font-bold text-white">3G</div> <div class="text-sm text-neutral-400">Testar conexao lenta</div> </div> <div> <div class="text-3xl font-bold text-white">2-3</div> <div class="text-sm text-neutral-400">Devices reais minimos</div> </div> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"> <h4 class="font-semibold text-white mb-4">Checklist de Teste Responsivo</h4> <div class="grid md:grid-cols-2 gap-4"> <div class="space-y-2"> <label class="flex items-center gap-2 text-sm text-neutral-300"> <input type="checkbox" class="rounded bg-dark-700 border-dark-500"> <span>Funciona em 320px de largura</span> </label> <label class="flex items-center gap-2 text-sm text-neutral-300"> <input type="checkbox" class="rounded bg-dark-700 border-dark-500"> <span>Sem scroll horizontal indesejado</span> </label> <label class="flex items-center gap-2 text-sm text-neutral-300"> <input type="checkbox" class="rounded bg-dark-700 border-dark-500"> <span>Texto legivel sem zoom</span> </label> <label class="flex items-center gap-2 text-sm text-neutral-300"> <input type="checkbox" class="rounded bg-dark-700 border-dark-500"> <span>Botoes com tamanho adequado para touch</span> </label> </div> <div class="space-y-2"> <label class="flex items-center gap-2 text-sm text-neutral-300"> <input type="checkbox" class="rounded bg-dark-700 border-dark-500"> <span>Menu mobile funciona corretamente</span> </label> <label class="flex items-center gap-2 text-sm text-neutral-300"> <input type="checkbox" class="rounded bg-dark-700 border-dark-500"> <span>Tabelas tem scroll ou adaptacao</span> </label> <label class="flex items-center gap-2 text-sm text-neutral-300"> <input type="checkbox" class="rounded bg-dark-700 border-dark-500"> <span>Imagens responsivas (max-width: 100%)</span> </label> <label class="flex items-center gap-2 text-sm text-neutral-300"> <input type="checkbox" class="rounded bg-dark-700 border-dark-500"> <span>Performance OK em 3G</span> </label> </div> </div> </div> <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-6"> <h4 class="font-semibold text-emerald-400 mb-3">💡 Dica Pratica</h4> <p class="text-neutral-300 text-sm"> No Chrome DevTools, ative <strong class="text-white">"Show media queries"</strong> na barra de ferramentas responsiva. Isso mostra barras coloridas indicando onde cada breakpoint comeca, facilitando identificar problemas de transicao. </p> </div> </div> </section> <section class="mb-12 bg-dark-800 rounded-xl border border-dark-600 p-6"> <h2 class="text-xl font-bold mb-6 flex items-center gap-2"> <span>📋</span> Resumo do Modulo </h2> <div class="grid md:grid-cols-2 gap-4"> <div class="space-y-3"> <label class="flex items-start gap-3 text-neutral-300"> <input type="checkbox" class="mt-1 rounded bg-dark-700 border-dark-500 text-blue-500"> <span>Aplicar filosofia mobile-first em todo CSS</span> </label> <label class="flex items-start gap-3 text-neutral-300"> <input type="checkbox" class="mt-1 rounded bg-dark-700 border-dark-500 text-blue-500"> <span>Dominar breakpoints md: e lg: do Tailwind</span> </label> <label class="flex items-start gap-3 text-neutral-300"> <input type="checkbox" class="mt-1 rounded bg-dark-700 border-dark-500 text-blue-500"> <span>Implementar tabelas responsivas com scroll</span> </label> </div> <div class="space-y-3"> <label class="flex items-start gap-3 text-neutral-300"> <input type="checkbox" class="mt-1 rounded bg-dark-700 border-dark-500 text-blue-500"> <span>Criar menu mobile com drawer e overlay</span> </label> <label class="flex items-start gap-3 text-neutral-300"> <input type="checkbox" class="mt-1 rounded bg-dark-700 border-dark-500 text-blue-500"> <span>Garantir alvos de toque de 44px+</span> </label> <label class="flex items-start gap-3 text-neutral-300"> <input type="checkbox" class="mt-1 rounded bg-dark-700 border-dark-500 text-blue-500"> <span>Testar em multiplos dispositivos e conexoes</span> </label> </div> </div> </section> <div class="flex justify-between items-center pt-8 border-t border-dark-600"> <a href="modulo-2-5.html" class="text-blue-400 hover:text-blue-300 flex items-center gap-2"> <span>←</span> Layouts e Grid Systems </a> <a href="modulo-2-7.html" class="px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors flex items-center gap-2"> Animacoes e Transicoes <span>→</span> </a> </div> </main> <footer class="border-t border-dark-600 py-8 mt-12"> <div class="max-w-4xl mx-auto px-4 text-center text-neutral-500 text-sm"> <p>Dashboard Mastery - Responsividade</p> <p class="mt-2"> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">Arckhé</a> </p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     themeToggle.addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');
       localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
@@ -1080,8 +250,45 @@ function toggleMenu() {
 
     if (localStorage.getItem('theme') === 'light') {
       document.documentElement.classList.remove('dark');
+    } </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
     }
-  </script>
-
-</body>
-</html>
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
